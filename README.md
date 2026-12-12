@@ -227,6 +227,11 @@ uv run python src/09_tdwarf01_verification.py
 ---
 
 ## 🙏 Credits & Data Sources
-- **Imagery:** NASA, STScI, Caltech/IPAC — **Nancy Grace Roman Space Telescope First Images** (released December 7, 2026).
+- **Imagery & Science Data:** NASA, STScI, Caltech/IPAC — **Nancy Grace Roman Space Telescope First Images** (Dec 7, 2026) and **MAST Level-3 WFI `_coadd.asdf` science coadds** (Dec 8, 2026, PIDs `1060` & `1061`).
 - **Astrometry & Catalogs:** ESA **Gaia DR3**, **NASA/IPAC Extragalactic Database (NED)**, **VizieR (CDS/CfA)**, and **DESI Legacy Imaging Surveys DR10**.
 - **Open Models Used:** Meta `facebook/dinov2-large`, Google `google/gemma-4-26B-A4B-it`, Thinking Machines `Inkling-2-Mini`, Alibaba `Qwen3.8-27B`, Ai2 `Molmo3-8B`.
+
+---
+
+## 📬 Contact
+Spotted a mistake, want to follow up on a candidate (like `GPUT-TDWARF-01` or `GPUT-LENS-01`), or have a cooler GPU filter idea? Open a [GitHub Issue](https://github.com/aistripes/gputelescope/issues) or email **aistripes@pm.me**.
