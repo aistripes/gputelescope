@@ -13,8 +13,6 @@ This repository is a hobbyist-built **"GPU telescope"** experiment: what happens
 - **What a "GPU lens" is:** Instead of squinting at billions of pixels ourselves, we write small GPU programs in PyTorch that act like smart digital filters — stripping away foreground stars, unwrapping galaxies into polar coordinates, or running tiny physics simulations — to surface the weirdest 0.01% of spots worth zooming into with our own eyes.
 - **What "uncatalogued / zero NED entry" means:** NASA keeps a giant master phonebook of known space objects called **NED**. When we find a strange object with "no NED entry" or no listed distance (`z = --`), it means no earlier catalog recorded it there yet. That does *not* guarantee an official discovery (press JPEGs aren't raw scientific frames, and telescope teams are still analyzing the data!), *but* it means we've pinned down an exact sky address worth checking once raw data opens up.
 
-👉 **[Open the Interactive Visual Presentation](https://aistripes.github.io/gputelescope/)** *(hosted on GitHub Pages — or open [`docs/index.html`](docs/index.html) locally; click any image to zoom, browse the coordinate catalogs, and inspect every experiment).*
-
 ---
 
 ## 🧭 What We Built ("GPU Lenses")
@@ -127,8 +125,6 @@ We also tested **Roman Dec-2026 vs. Archival DES DR10 difference imaging** for l
 ```text
 gputelescope/
 ├── README.md                              # You are here
-├── docs/
-│   └── index.html                         # Interactive GitHub Pages visual presentation & catalog explorer
 ├── assets/                                # Web-optimized high-resolution figures (all <900 KB)
 ├── catalogs/                              # Machine-readable CSV & JSON tables with Gaia-DR3 RA/Dec
 │   ├── native_lens_candidates.{csv,json}  # Native 0.11"/px SIE-modeled strong-lens candidates
