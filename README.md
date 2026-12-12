@@ -2,16 +2,35 @@
 
 **Pointing consumer GPUs, vision models, and differentiable physics at NASA's brand-new gigapixel Roman Space Telescope images — and ruthlessly fact-checking our own finds.**
 
+## ⚡ TL;DR
+- **What we did:** Pointed a single cloud GPU (one NVIDIA L4 on Google Colab, a few dollars of compute) at NASA's **Nancy Grace Roman Space Telescope First Images** (Dec 7, 2026) — first on NASA's full native **`0.11″/px`** mosaics (up to **3.2 gigapixels**), then directly on **20 official STScI MAST Level-3 linear calibrated science files (`_coadd.asdf`, `0.055″/px` — 2× sharper linearly!)** released Dec 8, 2026.
+- **How we searched:** Instead of eyeballing billions of pixels or trusting raw AI guesses, we wrote custom PyTorch GPU filters (Gaia star-map plate solving, polar-unwrapped thin-arc lens hunting, `1/err²` differentiable gravity ray-tracing, morphological star-stripping, and multi-band optical-dropout scanning) — and tried to **falsify every find** by zooming sharper and checking sky pedestals.
+- **What survived:** An uncatalogued ultracool **T-dwarf brown dwarf** candidate, **19** uncatalogued optically-dark ultra-red galaxies, **2** linear-validated strong **gravitational lens** candidates (one completely missing from NASA's NED catalog), a **caught GLADE2 galaxy-catalog error** behind the LMC + **6** unclassified through-LMC galaxies, and a **Falsification Lab** documenting every AI illusion we debunked along the way.
+
+## 🔎 Summary of Potential New Findings
+*(All candidates remain photometric until confirmed with spectroscopy — click any row to jump to the full evidence, coordinates, and figures.)*
+
+| Finding | Type | Sky Address / Scope | Why It's Interesting | Jump To |
+|---|---|---|---|---|
+| **`GPUT-TDWARF-01`** | Ultracool T-dwarf brown dwarf *(or `z~6` quasar)* | `03h21m07.34s -37d21m12.20s` *(Fornax A bg)* | **0/5 catalog hits** (NED/Gaia/DES/VHS/WISE). Invisible in `7,210s` `F062` (`>29.3 AB`), blazing `213σ–367σ` in `F146/F158`, then **36% `CH₄` dip** at `F213`; unresolved star-like PSF, stationary to `7–11 mas` over 10h. | [Section A →](#tdwarf-01) |
+| **`19` `F062`-Dropouts** | Optically-dark ultra-red galaxies (`z~3–5+`) | `84 arcmin²` *(Abell 3128 & Fornax A)* | Invisible (`<2σ`, `>28.4–29.3 AB`) in ~2h optical `F062`, blazing `30σ–58σ` in `F158`/`F213` (`F062−F213 > 5.1–5.8 mag`); **0 hits** in AllWISE/DES/VHS/Gaia for top 7 checked. | [Section B →](#f062-dropouts) |
+| **`GPUT-LENS-01` & `02`** | Strong gravitational lens candidates | `03h24m01.05s -37d13m54.09s` & `03h30m25.55s -52d44m02.75s` | `GPUT-LENS-01` has **zero NED entry**; validated on `0.055″/px` linear MAST data (`Δ(F062−F158) = +1.43 mag` bluer than red elliptical, `χ²_ν = 0.37`, `μ = 6.0×`, plus counter-knot). | [Section C →](#mast-lenses) |
+| **`SUMSS J051918-694717` + `6` LMC Galaxies** | Catalog misclassification + hidden galaxies | Large Magellanic Cloud bar (`0.22″/px`) | Proved GLADE2's `Flag1=G` "galaxy" is actually an **LMC blue star cluster in an Hα nebula**, plus pulled **6 unclassified background galaxies** straight through 10 million foreground stars. | [Level 1 #2 →](#through-lmc) |
+| **Orion Proplyds & Jets** | Baby solar systems & bow-shocks | `3.2-GP` Orion (`45 AU/px`) | Vector-aligned edge-on pink protoplanetary disk (`align = 0.993`), dark-silhouette proplyds, two-color H₂/Hα Herbig-Haro jet, plus surprise through-Orion background spirals. | [Level 1 #3 →](#orion-proplyds) |
+| **Falsification Lab** | Debunked illusions & limits | Downsampling, sky pedestal, 6-ray spikes | Caught `0/10` fake downsampled lenses, reclassified `GPUT-LENS-03` as a barred ring galaxy at `0.055″/px`, debunked a fake Fornax A U-turn, and documented Roman-vs-DES spike artifacts. | [Falsification Lab →](#falsification-lab) |
+
+---
+
 On **December 7, 2026**, NASA released the First Images from the **Nancy Grace Roman Space Telescope**. Unlike Hubble (razor-sharp, tiny straw-like view) or wide ground telescopes (wide view, blurry through Earth's atmosphere), Roman gives you **Hubble-class sharpness (`0.11″/px`) across 100× the sky** — producing single images up to **3.2 gigapixels (`55,320 × 57,844`)** that are literally impossible to inspect by hand.
 
-This repository is a hobbyist-built **"GPU telescope"** experiment: what happens when you take a standard cloud GPU (one NVIDIA L4 on Google Colab — total compute cost **~2.5 Compute Units / a couple of dollars**), build custom PyTorch image filters, star-strippers, self-supervised vision embeddings (`DINOv2-Large`), differentiable ray-tracing, and open vision-language referees (`Gemma-4-26B`), and let them explore billions of pixels?
+This repository is a hobbyist-built **"GPU telescope"** experiment: what happens when you take a standard cloud GPU (one NVIDIA L4 on Google Colab — total compute cost **~3 Compute Units / a few dollars**), build custom PyTorch image filters, star-strippers, self-supervised vision embeddings (`DINOv2-Large`), differentiable ray-tracing, and open vision-language referees (`Gemma-4-26B`), and let them explore billions of pixels?
 
 > **Honest disclaimer up front:** We are hobbyists pointing consumer GPUs at public Roman data. We started on NASA/STScI's **full native `100%` resolution (`0.11″/px`, up to 3.2-gigapixel) press mosaics**, and then leveled up directly onto **official STScI MAST Level-3 calibrated linear science files (`_coadd.asdf`, drizzled at `0.055″/px` — 2× sharper linearly / 4× more pixels than the press mosaics!)**, released publicly on MAST on December 8, 2026 (`MJy/sr` linear fluxes, real pixel error maps, and `gwcs` astrometry). Even with calibrated MAST science files, every object here remains a **photometric candidate** until confirmed with spectroscopy — and half the fun of this project was catching our own illusions when we zoomed in sharper!
 
 ### 💡 In Plain English: What Is This Project Actually Doing?
 - **Why these photos are wild:** Imagine a camera as sharp as the Hubble Space Telescope, except every snapshot captures **100× more sky** — like switching from looking through a drinking straw to looking through a panoramic windshield. A single image can pack **3.2 billion pixels**, way too big for a human to pan around by hand.
 - **What a "GPU lens" is:** Instead of squinting at billions of pixels ourselves, we write small GPU programs in PyTorch that act like smart digital filters — stripping away foreground stars, unwrapping galaxies into polar coordinates, or running tiny physics simulations — to surface the weirdest 0.01% of spots worth zooming into with our own eyes.
-- **What "uncatalogued / zero NED entry" means:** NASA keeps a giant master phonebook of known space objects called **NED**. When we find a strange object with "no NED entry" or no listed distance (`z = --`), it means no earlier catalog recorded it there yet. That does *not* guarantee an official discovery (press JPEGs aren't raw scientific frames, and telescope teams are still analyzing the data!), *but* it means we've pinned down an exact sky address worth checking once raw data opens up.
+- **What "uncatalogued / zero NED entry" means:** NASA keeps a giant master phonebook of known space objects called **NED**. When we find a strange object with "no NED entry" or no listed distance (`z = --`), it means no earlier catalog recorded it there yet. That does *not* guarantee an official discovery (even with calibrated MAST science files, final confirmation needs follow-up spectra, and telescope teams are actively analyzing the data!), *but* it means we've pinned down an exact sky address worth checking.
 
 ---
 
@@ -33,6 +52,7 @@ On **December 8, 2026** (one day after the press release), STScI made the real c
 
 We pulled **20 live MAST `_coadd.asdf` skycells (~9.6 GB)** onto our Colab L4 GPU (`src/08_mast_asdf_science_validation.py`) and ran four real linear-flux experiments. Here is what popped out:
 
+<a id="tdwarf-01"></a>
 ### 🌟 A. `GPUT-TDWARF-01` — An Uncatalogued Ultracool Brown Dwarf (or `z ~ 6` Quasar) Candidate!
 Scanning `84 arcmin²` of `0.055″/px` linear skycells for objects that are **completely invisible in ~2 hours of optical red light (`F062`)** yet blazing bright in infrared (`F158` + `F213`) surfaced one extraordinary razor-sharp point source at **`03h21m07.339s -37d21m12.201s`** (`Fornax A` background, skycell `052m38x58y32`):
 
@@ -52,6 +72,7 @@ Scanning `84 arcmin²` of `0.055″/px` linear skycells for objects that are **c
 
 ---
 
+<a id="f062-dropouts"></a>
 ### 🌌 B. `19` Uncatalogued Optically-Dark Ultra-Red Galaxies (`F062`-Dropouts)
 In the exact same `84 arcmin²` search (`catalogs/mast_f062_dropouts.csv`), we found **19 extended galaxies** that are **completely invisible (`<2σ`, `>28.4–29.3 AB`) in ~2 hours of optical `F062`** yet shine at **`30σ–58σ`** in `F158` and `F213` — dropping **`>5.1 to 5.8 AB magnitudes`** from `2.13 μm` to `0.62 μm`! Every single one of the top 7 checked has **`0` entries in AllWISE, DES DR2, VHS, and Gaia DR3**:
 
@@ -61,6 +82,7 @@ In the exact same `84 arcmin²` search (`catalogs/mast_f062_dropouts.csv`), we f
 
 ---
 
+<a id="mast-lenses"></a>
 ### 🔬 C. `0.055″/px` Linear Multi-Band Strong-Lens Validation (Two Confirmed, One Honestly Reclassified!)
 We took our top 3 gravitational-lens candidates from the `0.11″/px` JPEG hunt + NASA's Abell 3128 control lens, pulled their **4-to-5-band `0.055″/px` linear MAST `_coadd.asdf` skycells**, subtracted a GPU-fitted 2D elliptical Sérsic deflector model, measured **calibrated AB SEDs separately for the foreground galaxy vs. the blue arc**, and ran **true `1/err²` variance-weighted PyTorch SIE+Shear ray-tracing**:
 
@@ -99,6 +121,7 @@ Full table with estimated lensing masses & velocity dispersions: [`catalogs/nati
 
 ---
 
+<a id="through-lmc"></a>
 ### 2. Galaxies Shining *Through* 10 Million Stars — Plus a Catalog Misclassification Caught Red-Handed!
 Looking through the dense central bar of the Large Magellanic Cloud (our neighboring dwarf galaxy, ~160,000 light-years away) is like trying to spot distant streetlights through a snowstorm. Roman's near-infrared camera slices straight through the dust.
 
@@ -118,6 +141,7 @@ Even cooler, zooming in `18.9×` on four bright sources behind the LMC bar **cau
 
 ---
 
+<a id="orion-proplyds"></a>
 ### 3. Hunting Baby Solar Systems & Supersonic Jets in `3.2-Gigapixel` Orion (`45 AU` per Pixel!)
 At Orion's distance (~1,340 light-years), a single native pixel in Roman's `55,320 × 57,844` Orion mosaic spans only **~45 AU** — roughly the size of Pluto's orbit!
 
@@ -142,6 +166,7 @@ Our blind `DINOv2-Large` anomaly hunter flagged a vivid violet bubble erupting o
 
 ---
 
+<a id="falsification-lab"></a>
 ## 🧪 The Falsification Lab (Where Our Own Checks Humbled Our AI!)
 
 Honestly, **this might be the most valuable part of the repo** for anyone using AI/ML on astronomy images. Every time we got excited about a shiny result, we tried to break it — and **caught two huge illusions before making any false claims**:
