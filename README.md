@@ -6,7 +6,7 @@ On **December 7, 2026**, NASA released the First Images from the **Nancy Grace R
 
 This repository is a hobbyist-built **"GPU telescope"** experiment: what happens when you take a standard cloud GPU (one NVIDIA L4 on Google Colab — total compute cost **~2.5 Compute Units / a couple of dollars**), build custom PyTorch image filters, star-strippers, self-supervised vision embeddings (`DINOv2-Large`), differentiable ray-tracing, and open vision-language referees (`Gemma-4-26B`), and let them explore billions of pixels?
 
-> **Honest disclaimer up front:** We are hobbyists looking at public NASA/STScI stretched press mosaics (8-bit JPEGs), *not* raw calibrated telescope science files (`MAST FITS`). Everything interesting we found is a **candidate** until checked on raw linear FITS and spectra — and half the fun of this project was catching our own illusions when we zoomed in 16×!
+> **Honest disclaimer up front:** We are hobbyists running on NASA/STScI's **full native `100%` resolution (`0.11″/px`) mosaics** (up to 3.2 gigapixels), which have Roman's real detector sharpness — *but* they are still **8-bit RGB stretched press JPEGs**, not raw linear single-filter telescope science files (**MAST `_cal.asdf`**, which STScI uses instead of FITS). Everything interesting we found is a **candidate** until verified on linear MAST `_cal.asdf` science frames and spectra — and half the fun of this project was catching our own illusions when we zoomed in 16×!
 
 ### 💡 In Plain English: What Is This Project Actually Doing?
 - **Why these photos are wild:** Imagine a camera as sharp as the Hubble Space Telescope, except every snapshot captures **100× more sky** — like switching from looking through a drinking straw to looking through a panoramic windshield. A single image can pack **3.2 billion pixels**, way too big for a human to pan around by hand.
@@ -116,7 +116,7 @@ When we measured `181,200` empty far-sky pixels (`r > 95 kpc`), we caught the cu
 
 ![Fornax A Far-Sky Pedestal Subtraction Falsification](assets/fornax_sky_pedestal_falsification.jpg)
 
-We also tested **Roman Dec-2026 vs. Archival DES DR10 difference imaging** for live supernovae (returned `0` clean hits on 8-bit stretched JPEGs — needs raw linear FITS!) and **Fornax A ultra-diffuse ghost-galaxy lifting** (limited by `2,000-px`-long rainbow diffraction wings from `G < 10` stars). Every single null result and limit is documented in [`catalogs/falsification_ledger.json`](catalogs/falsification_ledger.json).
+We also tested **Roman Dec-2026 vs. Archival DES DR10 difference imaging** for live supernovae (returned `0` clean hits on 8-bit stretched JPEGs — needs raw linear MAST `_cal.asdf` science frames!) and **Fornax A ultra-diffuse ghost-galaxy lifting** (limited by `2,000-px`-long rainbow diffraction wings from `G < 10` stars). Every single null result and limit is documented in [`catalogs/falsification_ledger.json`](catalogs/falsification_ledger.json).
 
 ---
 
