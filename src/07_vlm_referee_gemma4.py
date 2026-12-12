@@ -21,9 +21,9 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-WORK = Path("/content/roman_deep")
+WORK = Path(os.environ.get("GPUTELESCOPE_WORK", "./work"))
 OUT = WORK / "out"
-LLAMA_DIR = Path("/content/llama_cuda13")
+LLAMA_DIR = WORK / "llama_cuda13"
 LLAMA_BIN = LLAMA_DIR / "llama-server"
 
 
@@ -41,8 +41,9 @@ def ensure_llama_and_deps() -> None:
     if not LLAMA_BIN.exists():
         log("Downloading Unsloth CUDA 13 portable llama-server ...")
         url = "https://github.com/unslothai/llama.cpp/releases/download/b12649-mix-c7059d6/app-b12649-mix-c7059d6-linux-x64-cuda13-portable.tar.gz"
-        subprocess.check_call(["curl", "-fSL", "-o", "/content/llama_c13.tar.gz", url])
-        subprocess.check_call(["tar", "-xzf", "/content/llama_c13.tar.gz", "-C", str(LLAMA_DIR)])
+        tar_path = WORK / "llama_c13.tar.gz"
+        subprocess.check_call(["curl", "-fSL", "-o", str(tar_path), url])
+        subprocess.check_call(["tar", "-xzf", str(tar_path), "-C", str(LLAMA_DIR)])
         os.chmod(LLAMA_BIN, 0o755)
 
 

@@ -1,0 +1,133 @@
+{
+  "id": "GPUT-TDWARF-01",
+  "skycell": "052m38x58y32",
+  "timestamps": {
+    "F062": {
+      "time_first": "2026-11-10T17:48:40.126",
+      "time_last": "2026-11-10T21:39:09.646",
+      "max_exptime_s": 7210.4
+    },
+    "F146": {
+      "time_first": "2026-11-10T23:39:09.307",
+      "time_last": "2026-11-11T01:36:28.953",
+      "max_exptime_s": 3605.2
+    },
+    "F158": {
+      "time_first": "2026-11-10T21:40:43.704",
+      "time_last": "2026-11-10T23:38:00.227",
+      "max_exptime_s": 3605.2
+    },
+    "F213": {
+      "time_first": "2026-11-10T15:35:20.063",
+      "time_last": "2026-11-10T17:46:53.579",
+      "max_exptime_s": 4079.6
+    }
+  },
+  "aperture_corrections_r5p5_to_r20": {
+    "F062": {
+      "ee_frac": 0.7498,
+      "apcorr_mag": -0.3127,
+      "n_stars": 78
+    },
+    "F146": {
+      "ee_frac": 0.6961,
+      "apcorr_mag": -0.3934,
+      "n_stars": 100
+    },
+    "F158": {
+      "ee_frac": 0.7171,
+      "apcorr_mag": -0.3611,
+      "n_stars": 102
+    },
+    "F213": {
+      "ee_frac": 0.6489,
+      "apcorr_mag": -0.4695,
+      "n_stars": 82
+    }
+  },
+  "target_photometry_emp": {
+    "F062": {
+      "ra": 50.28058,
+      "dec": -37.353389,
+      "icrs": "03h21m07.339s -37d21m12.200s",
+      "ab_mag_apcorr": null,
+      "ab_mag_err_emp": null,
+      "ab_2sig_lim_emp_apcorr": 28.009,
+      "snr_emp": -0.2
+    },
+    "F146": {
+      "ra": 50.2805736,
+      "dec": -37.3533907,
+      "icrs": "03h21m07.338s -37d21m12.207s",
+      "ab_mag_apcorr": 22.606,
+      "ab_mag_err_emp": 0.0052,
+      "ab_2sig_lim_emp_apcorr": 27.648,
+      "snr_emp": 207.8
+    },
+    "F158": {
+      "ra": 50.2805748,
+      "dec": -37.3533891,
+      "icrs": "03h21m07.338s -37d21m12.201s",
+      "ab_mag_apcorr": 22.582,
+      "ab_mag_err_emp": 0.0079,
+      "ab_2sig_lim_emp_apcorr": 27.179,
+      "snr_emp": 138.0
+    },
+    "F213": {
+      "ra": 50.280575,
+      "dec": -37.3533859,
+      "icrs": "03h21m07.338s -37d21m12.189s",
+      "ab_mag_apcorr": 22.949,
+      "ab_mag_err_emp": 0.0258,
+      "ab_2sig_lim_emp_apcorr": 26.257,
+      "snr_emp": 42.1
+    }
+  },
+  "colors_apcorr": {
+    "F062_minus_F158_2sig_lower_lim": 5.43,
+    "F158_minus_F213": -0.367,
+    "F158_minus_F213_err": 0.027,
+    "field_star_median_F158_minus_F213": 0.052,
+    "n_field_stars_color_locus": 114
+  },
+  "psf_fwhm_arcsec": {
+    "target": {
+      "F146": 0.1463,
+      "F158": 0.1495,
+      "F213": NaN
+    },
+    "field_star_median": {
+      "F146": 0.1382,
+      "F158": 0.141,
+      "F213": 0.1417
+    },
+    "field_star_counts": {
+      "F146": 11,
+      "F158": 3,
+      "F213": 5
+    }
+  },
+  "interband_astrometric_shifts": {
+    "F146_F158_mas": {
+      "target_mas": 6.71,
+      "field_star_median_mas": 9.2,
+      "n_field_stars": 132
+    },
+    "F158_F213_mas": {
+      "target_mas": 11.53,
+      "field_star_median_mas": 10.07,
+      "n_field_stars": 132
+    },
+    "F146_F213_mas": {
+      "target_mas": 17.74,
+      "field_star_median_mas": 14.91,
+      "n_field_stars": 132
+    }
+  },
+  "vizier_5arcsec_hits": {
+    "Gaia_DR3": 0,
+    "DES_DR2": 0,
+    "VHS_DR5": 0,
+    "AllWISE": 0
+  }
+}

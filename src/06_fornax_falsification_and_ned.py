@@ -17,6 +17,7 @@ import json
 import math
 import time
 import urllib.parse
+import os
 import urllib.request
 from pathlib import Path
 from typing import Any
@@ -33,7 +34,7 @@ from scipy import ndimage, signal
 
 Image.MAX_IMAGE_PIXELS = None
 
-BASE = Path("/home/jonas/hq/roman-analysis")
+BASE = Path(os.environ.get("GPUTELESCOPE_WORK", "./work"))
 IMG_DIR = BASE / "images"
 VAL_DIR = BASE / "validation"
 VAL_DIR.mkdir(parents=True, exist_ok=True)

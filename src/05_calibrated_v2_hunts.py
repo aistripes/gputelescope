@@ -20,6 +20,7 @@ import gc
 import io
 import json
 import math
+import os
 import time
 from pathlib import Path
 from typing import Any
@@ -36,7 +37,7 @@ import torch.nn.functional as F
 
 Image.MAX_IMAGE_PIXELS = None
 
-WORK = Path("/content/roman_hunts")
+WORK = Path(os.environ.get("GPUTELESCOPE_WORK", "./work"))
 OUT = WORK / "out"
 OUT.mkdir(parents=True, exist_ok=True)
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")

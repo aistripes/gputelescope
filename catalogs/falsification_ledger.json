@@ -1,46 +1,72 @@
 [
   {
+    "id": "FALS-01",
+    "claim": "12 strong gravitational lens candidates from 4x-downsampled 0.435\"/px mosaics",
+    "test": "Zoomed 16x in area (4x linear) to native 0.11\"/px 31,000x21,000 STScI press masters",
+    "verdict": "FALSIFIED (0/12 real lenses)",
+    "detail": "Downsampling blurred overlapping spiral+edge-on galaxy pairs and tightly wound spiral arms into fake 2-4\" arcs that fooled DINOv2, SIE ray-tracing (R2=51-84%), and Gemma-4 alike. Real Roman arcs are only 0.2-0.5\" (2-5 native 0.11\" px) wide."
+  },
+  {
+    "id": "FALS-02",
     "claim": "Fornax A 40.5 kpc U-shaped near-IR color inversion",
     "test": "Far-field sky pedestal subtraction (r > 95 kpc, 181,200 px) + sigma-clipped galaxy masking",
-    "verdict": "FALSIFIED (Artifact)",
-    "detail": "Empty JPEG sky had an intrinsic +0.071 red pedestal. After subtracting it, the U-turn vanished (+0.003 E / +0.012 W), revealing a real monotonic two-slope negative halo gradient out to ~62 kpc (SNR=3)."
+    "verdict": "FALSIFIED (JPEG sky pedestal artifact)",
+    "detail": "Empty press-JPEG sky carried an intrinsic +0.071 red pedestal. Subtracting it erased the U-turn (+0.003 E / +0.012 W), leaving a monotonic two-slope negative halo gradient out to ~62 kpc (SNR=3)."
   },
   {
-    "claim": "10 Strong Gravitational Lens candidates from 0.435\"/px mosaics (Abell L1-L6, NEW #10/#20, Fornax #5)",
-    "test": "Zoomed 16x (4x linear) to native 0.11\"/px 31,000x21,000 STScI masters",
-    "verdict": "FALSIFIED (0/10 real lenses)",
-    "detail": "Downsampling blurred overlapping spiral+edge-on galaxy pairs and tightly wound spiral arms into convincing fake 2-4\" Einstein arcs that fooled DINOv2, SIE ray-tracing (R2=51-84%), and Gemma-4 alike. Real Roman arcs are only 0.2-0.5\" (2-5 native px) thick."
+    "id": "FALS-03",
+    "claim": "GPUT-LENS-02 as a validated multi-image strong gravitational lens",
+    "test": "0.055\"/px MAST linear knot-by-knot (F062-F158) color check at r=2.90-3.15\"",
+    "verdict": "RETRACTED (Mismatched knot colors)",
+    "detail": "Our initial 2.6\" fitting annulus missed the knots entirely (which sit at 2.90-3.15\"). Measuring all 3 knots directly gave inconsistent colors (+0.32+/-0.01, -0.33+/-0.07, -1.10+/-0.28), pointing to unrelated galaxies rather than multiple lensed images of one source."
   },
   {
-    "claim": "LMC PDR boundary broadening (3.40 pc vs Orion 0.55 pc)",
-    "test": "Pixel-scale resolution floor check",
-    "verdict": "DOWNGRADED (Resolution Floor)",
-    "detail": "LMC PDR width sat at 5.0 working pixels vs 92.3 px in Orion, making it an instrumental upper bound rather than clean low-metallicity UV physics."
-  },
-  {
-    "claim": "Roman Dec-2026 vs DES DR10 8-bit JPEG live supernova search",
-    "test": "Aligned 38 DECam DR10 tiles (F062 vs r-band) across Abell 3128 & Fornax A",
-    "verdict": "NULL / METHOD LIMIT",
-    "detail": "Zero clean transients above 5.5 sigma \u2014 nonlinear 8-bit press stretches carry too much color/stretch mismatch for faint m=21-24 supernovae; linear float32 FITS are required."
-  },
-  {
-    "claim": "Fornax A ultra-diffuse ghost galaxy wavelet lift",
-    "test": "Visual inspection at native 0.11\"/px after border masking",
-    "verdict": "LIMITED BY RAINBOW SPIKES",
-    "detail": "2,000-px-long RGB diffraction-spike halos from G<10 foreground stars dominated 14/16 top detections; requires full star-wing PSF subtraction on linear FITS."
+    "id": "FALS-04",
+    "claim": "GPUT-LENS-03 as a near-complete 300-deg Einstein ring (at 0.11\"/px)",
+    "test": "Zoomed 2x sharper (4x pixels) to 0.055\"/px MAST linear _coadd.asdf multi-band coadds",
+    "verdict": "RECLASSIFIED (Barred outer-ring spiral)",
+    "detail": "At 0.055\"/px, two symmetric blue spiral arms clearly wind out of the golden barred core into an outer ring \u2014 almost certainly a compact barred outer-ring star-forming galaxy ((R)SB), not an Einstein ring."
   },
   {
     "id": "FALS-05",
-    "claim": "GPUT-LENS-03 as a near-complete 300-deg gravitational Einstein ring (at 0.11\"/px JPEG)",
-    "test": "Zoomed 2x sharper (4x pixels) to STScI MAST 0.055\"/px linear _coadd.asdf multi-band frames",
-    "result": "Resolved two symmetric blue spiral arms winding directly out of the golden barred core into an outer ring \u2014 almost certainly a compact barred outer-ring star-forming galaxy ((R)SB), NOT a gravitational Einstein ring.",
-    "status": "RECLASSIFIED_AT_0.055_ARCSEC"
+    "claim": "NASA Abell 3128 control lens Level-2 linear SIE & arc-color benchmark",
+    "test": "Single-Sersic linear subtraction and SIE fit on MAST skycell 054m53x65y38",
+    "verdict": "BENCHMARK FAILED (Residual-dominated)",
+    "detail": "The Level-2 single-Sersic fit failed on this complex bright cluster galaxy sitting near the skycell border (chi2_nu=20.6, R2_w=-15.1%), and galaxy-subtraction residuals corrupted its 'arc' SED (jumping 22.5 -> 18.6 -> 22.6 AB). Disclosed here rather than used as a benchmark."
   },
   {
     "id": "FALS-06",
-    "claim": "Linear Roman F062 (Nov 2026) vs. archival DES DR10 r-band float32 FITS supernova hunt (84 arcmin^2)",
-    "test": "Exact gwcs reprojection, GPU PSF matching, Gaia flux scaling, and 0.055\"/px visual inspection across 4 Abell 3128 & Fornax A skycells",
-    "result": "0 verified supernovae. Every >10 sigma residual peak resolved visually into Roman's 6-ray diffraction spikes (missing in DES's 4-ray PSF) around bright foreground stars or a saturated 14.3-mag star core.",
-    "status": "NULL_RESULT_SPIKE_LIMITED"
+    "claim": "Orion #4 (align=0.993) as a razor-sharp edge-on pink protoplanetary disk (proplyd)",
+    "test": "Physical size check at Orion's distance (~45 AU/px) and morphology inspection",
+    "verdict": "RETRACTED (Background edge-on spiral galaxy)",
+    "detail": "At Orion's distance (~1,340 ly, 45 AU/px), this object would span ~12,000 AU (real Orion proplyds are 100-1,000 AU) and shows a clear galactic bulge, dust lane, and tapering disk. Furthermore, an alignment score >=0.993 occurs by chance 7.5% of the time."
+  },
+  {
+    "id": "FALS-07",
+    "claim": "GPUT-TDWARF-01 naive '36% CH4 dip' & 'F062 > 29.33 AB' limit",
+    "test": "Empirical random-aperture drizzle noise (N=500) + field-star aperture corrections & color-color locus",
+    "verdict": "CORRECTED (Drizzle correlation + PSF ap-corr + AB offset)",
+    "detail": "Drizzled pixel correlation (rho~0.6) inflates true 5.5px aperture noise by 1.2-2.1x (moving empirical ap-corrected F062 2-sigma limit to 28.01 AB, break >5.43 mag). Uncorrected F158-F213=-0.48 AB included a ~0.11 mag differential PSF bias (corrected: -0.37+/-0.03 AB), and ordinary blue field stars already have negative AB F158-F213. The real anomaly is the combination of F062-F158 > 5.43 with blue F158-F213=-0.37 (far off the 114-star locus)."
+  },
+  {
+    "id": "FALS-08",
+    "claim": "Uncorrelated chi2_nu < 1 as evidence of a clean gravitational lens fit",
+    "test": "Blank-sky pixel scatter vs. MAST err array check",
+    "verdict": "BUG FIXED (Rescaled by empirical k_pix + null comparison)",
+    "detail": "Because drizzled pixels are correlated, blank-sky MAD is 0.49-0.97x the pipeline err array, so unrescaled blank sky gives chi2_nu~0.25 instead of 1.0. Fixed in src/08 by rescaling err by empirical k_pix and always reporting the no-lens null chi2_nu alongside the SIE chi2_nu."
+  },
+  {
+    "id": "FALS-09",
+    "claim": "Roman Nov-2026 vs. archival DES DR10 difference imaging for live supernovae (84 arcmin^2)",
+    "test": "Both 8-bit JPEG (38 tiles) and linear 0.055\"/px MAST F062 vs. DES DR10 r-band float32 FITS (pixel-ratio flux scaling + visual check)",
+    "verdict": "NULL RESULT (Spike-limited; no injection test)",
+    "detail": "Zero verified supernovae. On linear data, every >10-sigma residual peak resolved visually into Roman's 6-ray diffraction spikes (missing in DES's 4-ray PSF) around bright foreground stars or a saturated 14.3-mag star core. A bright-source noise floor also suppresses nuclear supernovae; real completeness requires ray-masking + injection/recovery."
+  },
+  {
+    "id": "FALS-10",
+    "claim": "Fornax A ultra-diffuse ghost galaxy lift & LMC PDR broadening (3.40 pc vs 0.55 pc)",
+    "test": "Native visual inspection & pixel-scale resolution floor check",
+    "verdict": "INSTRUMENTALLY LIMITED",
+    "detail": "Fornax A UDG lifting was dominated by 2,000-px RGB diffraction wings from G<10 foreground stars; LMC PDR width hit our 5.0-px working resolution floor (upper bound only)."
   }
 ]

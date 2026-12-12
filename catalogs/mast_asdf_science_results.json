@@ -1,953 +1,1324 @@
 {
-  "runtime_sec": 178.3,
-  "calibration_meta": {
-    "cal_version": "1.0.3",
-    "coadd_info": {
-      "exposure_time": "3385.3218264901498",
-      "max_exposure_time": "7210.43212890625",
-      "time_first": "2026-11-10T19:05:50.911",
-      "time_last": "2026-11-10T21:39:09.646",
-      "time_mean": "2026-11-10T20:28:02.101"
-    },
-    "resample": {
-      "good_bits": "~DO_NOT_USE",
-      "members": "['r0106001001001002001_0013_wfi04_f062_cal.asdf', 'r0106001001001002001_0014_wfi04_f062_cal.asdf', 'r0106001001001002001_0015_wfi04_f062_cal.asdf', 'r0106001001001002001_0016_wfi04_f062_cal.asdf', 'r0106001001001002001_0017_wfi04_f062_cal.asdf', 'r0106001001001002001_0018_wfi04_f062_cal.asdf', 'r0106001001001002001_0019_wfi04_f062_cal.asdf', 'r0106001001001002001_0020_wfi04_f062_cal.asdf', 'r0106001001001002001_0025_wfi01_f062_cal.asdf', 'r0106001001001002001_0026_wfi01_f062_cal.asdf', 'r0106001001001002001_0027_wfi01_f062_cal.asdf', 'r0106001001001002001_0028_wfi01_f062_cal.asdf', 'r0106001001001002001_0029_wfi01_f062_cal.asdf', 'r0106001001001002001_0029_wfi04_f062_cal.asdf', 'r0106001001001002001_0030_wfi01_f062_cal.asdf', 'r0106001001001002001_0030_wfi04_f062_cal.asdf', 'r0106001001001002001_0031_wfi01_f062_cal.asdf', 'r0106001001001002001_0031_wfi04_f062_cal.asdf', 'r0106001001001002001_0032_wfi01_f062_cal.asdf', 'r0106001001001002001_0032_wfi04_f062_cal.asdf', 'r0106001001001002001_0033_wfi04_f062_cal.asdf', 'r0106001001001002001_0034_wfi04_f062_cal.asdf', 'r0106001001001002001_0035_wfi04_f062_cal.asdf', 'r0106001001001002001_0036_wfi04_f062_cal.asdf']",
-      "pixel_scale_ratio": "0.5042945407947375",
-      "pixfrac": "1.0",
-      "pixmap_order": "3",
-      "pixmap_stepsize": "10",
-      "pointings": "20",
-      "weight_type": "ivm"
-    },
-    "wcsinfo": {
-      "dec": "-37.24301206344328",
-      "dec_ref": "-37.97987244485199",
-      "image_shape": "[5000, 5000]",
-      "orientation": "0.5668460742513425",
-      "orientation_ref": "2.1004530845164627e-10",
-      "pixel_scale": "1.5274024834270914e-05",
-      "pixel_scale_ref": "1.5277777777777777e-05",
-      "projection": "TAN",
-      "ra": "51.002002831545596",
-      "ra_ref": "51.92307692307693",
-      "rotation_matrix": "[[1.0, 0.0], [-0.0, 1.0]]",
-      "s_region": "POLYGON ICRS  50.953539643 -37.280813856 50.954538131 -37.204448548 51.050417416 -37.205190542 51.049517740 -37.281557930",
-      "skycell_name": "052m38x60y40",
-      "x_ref": "50499.5",
-      "y_ref": "-45500.5"
-    },
-    "photometry_sample": "conversion_megajanskys conversion_megajanskys_uncertainty       pixel_area      \n---------------------- ---------------------------------- ----------------------\n    0.5280166268348694               0"
-  },
-  "experiment_1_linear_lenses": {
-    "CTRL-NASA-A3128": {
-      "field": "Abell 3128",
-      "skycell": "054m53x65y38",
-      "ra_gwcs": 52.501389,
-      "dec_gwcs": -52.308877,
-      "icrs_gwcs": "03h30m00.33s -52d18m31.96s",
-      "shift_vs_gaia_jpeg_arcsec": 0.804,
-      "pixscale_arcsec": 0.05498,
-      "sersic_f158": {
-        "cx": 126.62061933196712,
-        "cy": 127.12902109543859,
-        "Re_px": 15.72415828704834,
-        "n_sersic": 2.5724077224731445,
-        "q": 0.9131764769554138,
-        "pa_deg": 90.54902677034214,
-        "bg_mjysr": 0.8928250670433044
-      },
-      "deflector_ab": {
-        "F062": {
-          "ab_mag": 18.341,
-          "snr": 3068.0
-        },
-        "F106": {
-          "ab_mag": 17.281,
-          "snr": 2911.0
-        },
-        "F146": {
-          "ab_mag": 17.633,
-          "snr": 2481.2
-        },
-        "F158": {
-          "ab_mag": 16.848,
-          "snr": 3591.5
-        },
-        "F213": {
-          "ab_mag": 16.828,
-          "snr": 2833.9
-        }
-      },
-      "arc_ab": {
-        "F062": {
-          "ab_mag": 22.515,
-          "ab_2sig_limit": 26.61,
-          "snr": 86.9
-        },
-        "F106": {
-          "ab_mag": null,
-          "ab_2sig_limit": 25.584,
-          "snr": -6.8
-        },
-        "F146": {
-          "ab_mag": 18.636,
-          "ab_2sig_limit": 25.952,
-          "snr": 1688.9
-        },
-        "F158": {
-          "ab_mag": 22.563,
-          "ab_2sig_limit": 25.413,
-          "snr": 27.6
-        },
-        "F213": {
-          "ab_mag": 20.712,
-          "ab_2sig_limit": 24.886,
-          "snr": 93.5
-        }
-      },
-      "deflector_F062_minus_F158": 1.493,
-      "deflector_F062_minus_F213": 1.513,
-      "arc_F062_minus_F158": -0.048,
-      "delta_color_def_minus_arc": 1.541,
-      "sie_linear": {
-        "chi2_nu": 20.5744,
-        "r2_weighted": -0.1507,
-        "theta_E_arcsec": 2.0188,
-        "q_lens": 0.6701,
-        "pa_lens_deg": 21.5305,
-        "shear_gamma": 0.1138,
-        "source_r_eff_arcsec": 0.2721,
-        "magnification_mu": 8.3207,
-        "model_flux_mjysr": 103.7507,
-        "model_ab_mag": 21.7313,
-        "delensed_source_ab_mag": 24.0317
-      }
-    },
+  "runtime_sec": 336.4,
+  "empirical_noise_calibration": {
     "GPUT-LENS-01": {
-      "field": "Fornax A (bg)",
-      "skycell": "052m38x60y40",
-      "ra_gwcs": 51.004377,
-      "dec_gwcs": -37.231691,
-      "icrs_gwcs": "03h24m01.05s -37d13m54.09s",
-      "shift_vs_gaia_jpeg_arcsec": 0.717,
-      "pixscale_arcsec": 0.05499,
-      "sersic_f158": {
-        "cx": 79.86348901887186,
-        "cy": 79.6147184557567,
-        "Re_px": 5.57025146484375,
-        "n_sersic": 2.131685733795166,
-        "q": 0.8257904648780823,
-        "pa_deg": 137.30447383787197,
-        "bg_mjysr": 0.007668165024369955
+      "F062": {
+        "bg_mjysr": 0.1368706226348877,
+        "mad_pix": 0.005629600957036018,
+        "med_err": 0.008101321756839752,
+        "k_pix": 0.6948990703008532,
+        "sigma_ap_emp": 0.13325478020757436,
+        "sigma_ap_naive": 0.07922256737947464,
+        "drizzle_inflation": 1.6820305705227454,
+        "ab_2sig_lim_emp": 28.20603023602544,
+        "ab_2sig_lim_naive": 28.770614947867877
       },
-      "deflector_ab": {
-        "F062": {
-          "ab_mag": 23.163,
-          "snr": 163.2
-        },
-        "F146": {
-          "ab_mag": 21.369,
-          "snr": 601.3
-        },
-        "F158": {
-          "ab_mag": 21.173,
-          "snr": 382.2
-        },
-        "F213": {
-          "ab_mag": 20.982,
-          "snr": 228.0
-        }
+      "F146": {
+        "bg_mjysr": 0.24247711896896362,
+        "mad_pix": 0.007538588251918554,
+        "med_err": 0.008852913044393063,
+        "k_pix": 0.8515375915380838,
+        "sigma_ap_emp": 0.13863108015060424,
+        "sigma_ap_naive": 0.08643753826618195,
+        "drizzle_inflation": 1.6038295737170785,
+        "ab_2sig_lim_emp": 28.16308571155635,
+        "ab_2sig_lim_naive": 28.675981254957556
       },
-      "arc_ab": {
-        "F062": {
-          "ab_mag": 24.97,
-          "ab_2sig_limit": 28.461,
-          "snr": 49.8
-        },
-        "F146": {
-          "ab_mag": 24.466,
-          "ab_2sig_limit": 28.345,
-          "snr": 71.2
-        },
-        "F158": {
-          "ab_mag": 24.406,
-          "ab_2sig_limit": 27.675,
-          "snr": 40.6
-        },
-        "F213": {
-          "ab_mag": 24.546,
-          "ab_2sig_limit": 26.721,
-          "snr": 14.8
-        }
+      "F158": {
+        "bg_mjysr": 0.2581462264060974,
+        "mad_pix": 0.01140324492007494,
+        "med_err": 0.016481144353747368,
+        "k_pix": 0.6918964287502372,
+        "sigma_ap_emp": 0.2552629951804876,
+        "sigma_ap_naive": 0.16084618121385574,
+        "drizzle_inflation": 1.5870006564911754,
+        "ab_2sig_lim_emp": 27.50026757721546,
+        "ab_2sig_lim_naive": 28.00171034323686
       },
-      "deflector_F062_minus_F158": 1.99,
-      "deflector_F062_minus_F213": 2.181,
-      "arc_F062_minus_F158": 0.564,
-      "delta_color_def_minus_arc": 1.426,
-      "sie_linear": {
-        "chi2_nu": 0.3673,
-        "r2_weighted": 0.5867,
-        "theta_E_arcsec": 2.3776,
-        "q_lens": 0.7822,
-        "pa_lens_deg": 26.4907,
-        "shear_gamma": 0.0768,
-        "source_r_eff_arcsec": 0.0783,
-        "magnification_mu": 5.969,
-        "model_flux_mjysr": 5.5399,
-        "model_ab_mag": 24.9121,
-        "delensed_source_ab_mag": 26.8519
+      "F213": {
+        "bg_mjysr": 1.2916299104690552,
+        "mad_pix": 0.02404525876045227,
+        "med_err": 0.041994594037532806,
+        "k_pix": 0.5725798596591204,
+        "sigma_ap_emp": 0.5089251264095306,
+        "sigma_ap_naive": 0.41217300295829773,
+        "drizzle_inflation": 1.2347366827929336,
+        "ab_2sig_lim_emp": 26.751102496291537,
+        "ab_2sig_lim_naive": 26.98003837327076
       }
     },
     "GPUT-LENS-02": {
-      "field": "Abell 3128",
-      "skycell": "054m53x59y39",
-      "ra_gwcs": 52.606476,
-      "dec_gwcs": -52.734096,
-      "icrs_gwcs": "03h30m25.55s -52d44m02.75s",
-      "shift_vs_gaia_jpeg_arcsec": 0.974,
-      "pixscale_arcsec": 0.05498,
-      "sersic_f158": {
-        "cx": 81.83682707921095,
-        "cy": 82.45955604933374,
-        "Re_px": 9.626678466796875,
-        "n_sersic": 2.558431625366211,
-        "q": 0.9246569871902466,
-        "pa_deg": 51.636018389432124,
-        "bg_mjysr": 0.016658304259181023
+      "F062": {
+        "bg_mjysr": 0.11329842358827591,
+        "mad_pix": 0.003044672543182969,
+        "med_err": 0.0052084410563111305,
+        "k_pix": 0.5845650378425044,
+        "sigma_ap_emp": 0.07224794982522725,
+        "sigma_ap_naive": 0.051398128271102905,
+        "drizzle_inflation": 1.4056533234858388,
+        "ab_2sig_lim_emp": 28.870673410098156,
+        "ab_2sig_lim_naive": 29.240368969521285
       },
-      "deflector_ab": {
-        "F062": {
-          "ab_mag": 21.627,
-          "snr": 666.1
-        },
-        "F106": {
-          "ab_mag": 19.918,
-          "snr": 989.1
-        },
-        "F146": {
-          "ab_mag": 19.469,
-          "snr": 1967.6
-        },
-        "F158": {
-          "ab_mag": 19.28,
-          "snr": 1393.3
-        },
-        "F213": {
-          "ab_mag": 18.984,
-          "snr": 1088.3
-        }
+      "F146": {
+        "bg_mjysr": 0.18094997107982635,
+        "mad_pix": 0.004244624637067318,
+        "med_err": 0.007023865357041359,
+        "k_pix": 0.604314636073159,
+        "sigma_ap_emp": 0.09972289724349975,
+        "sigma_ap_naive": 0.0692940354347229,
+        "drizzle_inflation": 1.4391267100823095,
+        "ab_2sig_lim_emp": 28.520750010382102,
+        "ab_2sig_lim_naive": 28.915997594714405
       },
-      "arc_ab": {
-        "F062": {
-          "ab_mag": 27.347,
-          "ab_2sig_limit": 29.699,
-          "snr": 17.5
-        },
-        "F106": {
-          "ab_mag": 26.732,
-          "ab_2sig_limit": 28.849,
-          "snr": 14.1
-        },
-        "F146": {
-          "ab_mag": 26.57,
-          "ab_2sig_limit": 29.319,
-          "snr": 25.2
-        },
-        "F158": {
-          "ab_mag": 26.365,
-          "ab_2sig_limit": 28.795,
-          "snr": 18.8
-        },
-        "F213": {
-          "ab_mag": 26.381,
-          "ab_2sig_limit": 27.675,
-          "snr": 6.6
-        }
+      "F158": {
+        "bg_mjysr": 0.17403855919837952,
+        "mad_pix": 0.006502606440335512,
+        "med_err": 0.011211234144866467,
+        "k_pix": 0.5800080844188775,
+        "sigma_ap_emp": 0.15607560815960167,
+        "sigma_ap_naive": 0.11060257256031036,
+        "drizzle_inflation": 1.4111390408617788,
+        "ab_2sig_lim_emp": 28.03439963958595,
+        "ab_2sig_lim_naive": 28.40832415785568
       },
-      "deflector_F062_minus_F158": 2.347,
-      "deflector_F062_minus_F213": 2.643,
-      "arc_F062_minus_F158": 0.982,
-      "delta_color_def_minus_arc": 1.365,
-      "sie_linear": {
-        "chi2_nu": 0.2799,
-        "r2_weighted": 0.1775,
-        "theta_E_arcsec": 1.6939,
-        "q_lens": 0.8027,
-        "pa_lens_deg": 13.3374,
-        "shear_gamma": 0.0439,
-        "source_r_eff_arcsec": 0.0982,
-        "magnification_mu": 1.2942,
-        "model_flux_mjysr": 0.8397,
-        "model_ab_mag": 26.9606,
-        "delensed_source_ab_mag": 27.2407
+      "F213": {
+        "bg_mjysr": 1.3035814762115479,
+        "mad_pix": 0.017530279234051704,
+        "med_err": 0.035455621778964996,
+        "k_pix": 0.4944287634648679,
+        "sigma_ap_emp": 0.43143378489017487,
+        "sigma_ap_naive": 0.3508152663707733,
+        "drizzle_inflation": 1.229803335964851,
+        "ab_2sig_lim_emp": 26.93045185173768,
+        "ab_2sig_lim_naive": 27.15504101868156
       }
     },
     "GPUT-LENS-03": {
-      "field": "Fornax A (bg)",
-      "skycell": "052m38x58y32",
-      "ra_gwcs": 50.306719,
-      "dec_gwcs": -37.408812,
-      "icrs_gwcs": "03h21m13.61s -37d24m31.72s",
-      "shift_vs_gaia_jpeg_arcsec": 0.895,
-      "pixscale_arcsec": 0.05497,
-      "sersic_f158": {
-        "cx": 79.8231804523457,
-        "cy": 79.64697984361669,
-        "Re_px": 38.41857147216797,
-        "n_sersic": 2.0260367393493652,
-        "q": 0.7267362475395203,
-        "pa_deg": 136.21657155215607,
-        "bg_mjysr": -0.02954021841287613
+      "F062": {
+        "bg_mjysr": 0.12043395638465881,
+        "mad_pix": 0.005789644084870815,
+        "med_err": 0.00595640204846859,
+        "k_pix": 0.9720035749365427,
+        "sigma_ap_emp": 0.11614315245598554,
+        "sigma_ap_naive": 0.05875441990792751,
+        "drizzle_inflation": 1.9767560064075245,
+        "ab_2sig_lim_emp": 28.355253204633627,
+        "ab_2sig_lim_naive": 29.09513587234084
       },
-      "deflector_ab": {
-        "F062": {
-          "ab_mag": 22.747,
-          "snr": 297.8
-        },
-        "F146": {
-          "ab_mag": 21.156,
-          "snr": 852.3
-        },
-        "F158": {
-          "ab_mag": 20.955,
-          "snr": 549.7
-        },
-        "F213": {
-          "ab_mag": 20.756,
-          "snr": 354.0
-        }
+      "F146": {
+        "bg_mjysr": 0.21680772304534912,
+        "mad_pix": 0.006426056381314993,
+        "med_err": 0.007246455643326044,
+        "k_pix": 0.886786133471108,
+        "sigma_ap_emp": 0.14927629962712524,
+        "sigma_ap_naive": 0.07148639857769012,
+        "drizzle_inflation": 2.0881776477366456,
+        "ab_2sig_lim_emp": 28.082760076953832,
+        "ab_2sig_lim_naive": 28.882178683648526
       },
-      "arc_ab": {
-        "F062": {
-          "ab_mag": 22.921,
-          "ab_2sig_limit": 27.751,
-          "snr": 170.9
-        },
-        "F146": {
-          "ab_mag": 22.544,
-          "ab_2sig_limit": 27.499,
-          "snr": 191.9
-        },
-        "F158": {
-          "ab_mag": 22.596,
-          "ab_2sig_limit": 26.836,
-          "snr": 99.3
-        },
-        "F213": {
-          "ab_mag": 22.731,
-          "ab_2sig_limit": 25.981,
-          "snr": 39.9
-        }
+      "F158": {
+        "bg_mjysr": 0.22219930589199066,
+        "mad_pix": 0.011489316821098328,
+        "med_err": 0.013164322823286057,
+        "k_pix": 0.8727617041398551,
+        "sigma_ap_emp": 0.25909249142557383,
+        "sigma_ap_naive": 0.13006220757961273,
+        "drizzle_inflation": 1.9920659217396415,
+        "ab_2sig_lim_emp": 27.484100161275045,
+        "ab_2sig_lim_naive": 28.232359426431557
       },
-      "deflector_F062_minus_F158": 1.792,
-      "deflector_F062_minus_F213": 1.991,
-      "arc_F062_minus_F158": 0.325,
-      "delta_color_def_minus_arc": 1.467,
-      "sie_linear": {
-        "chi2_nu": 4.8246,
-        "r2_weighted": 0.4575,
-        "theta_E_arcsec": 1.4538,
-        "q_lens": 0.3643,
-        "pa_lens_deg": 143.0587,
-        "shear_gamma": 0.2094,
-        "source_r_eff_arcsec": 0.1487,
-        "magnification_mu": 5.1414,
-        "model_flux_mjysr": 20.9758,
-        "model_ab_mag": 23.4672,
-        "delensed_source_ab_mag": 25.2449
+      "F213": {
+        "bg_mjysr": 1.101562738418579,
+        "mad_pix": 0.022419607266783714,
+        "med_err": 0.03393213078379631,
+        "k_pix": 0.6607191104394128,
+        "sigma_ap_emp": 0.47959270005226134,
+        "sigma_ap_naive": 0.3357008099555969,
+        "drizzle_inflation": 1.4286313462147946,
+        "ab_2sig_lim_emp": 26.815555819200334,
+        "ab_2sig_lim_naive": 27.20285625653802
+      }
+    },
+    "CTRL-NASA-A3128": {
+      "F062": {
+        "bg_mjysr": 0.11541449278593063,
+        "mad_pix": 0.0030603359919041395,
+        "med_err": 0.005292834714055061,
+        "k_pix": 0.5782035822462872,
+        "sigma_ap_emp": 0.077947611605376,
+        "sigma_ap_naive": 0.051782120019197464,
+        "drizzle_inflation": 1.5052997362116125,
+        "ab_2sig_lim_emp": 28.7882301979972,
+        "ab_2sig_lim_naive": 29.232287661811434
+      },
+      "F146": {
+        "bg_mjysr": 0.17348918318748474,
+        "mad_pix": 0.0039825416170060635,
+        "med_err": 0.006918586790561676,
+        "k_pix": 0.5756293499763622,
+        "sigma_ap_emp": 0.10394350738227366,
+        "sigma_ap_naive": 0.06718070432543755,
+        "drizzle_inflation": 1.5472226501042519,
+        "ab_2sig_lim_emp": 28.475743811245735,
+        "ab_2sig_lim_naive": 28.949625847520544
+      },
+      "F158": {
+        "bg_mjysr": 0.17099542915821075,
+        "mad_pix": 0.006220486015081406,
+        "med_err": 0.011117104440927505,
+        "k_pix": 0.5595419246202951,
+        "sigma_ap_emp": 0.1802765742793679,
+        "sigma_ap_naive": 0.10763626173138618,
+        "drizzle_inflation": 1.6748684075377933,
+        "ab_2sig_lim_emp": 27.877888987349486,
+        "ab_2sig_lim_naive": 28.437840714102187
+      },
+      "F213": {
+        "bg_mjysr": 1.1399224996566772,
+        "mad_pix": 0.017499173060059547,
+        "med_err": 0.03366684541106224,
+        "k_pix": 0.5197746580174,
+        "sigma_ap_emp": 0.39144271788597107,
+        "sigma_ap_naive": 0.3296307325363159,
+        "drizzle_inflation": 1.187518878698136,
+        "ab_2sig_lim_emp": 27.036066683802673,
+        "ab_2sig_lim_naive": 27.2226679902802
       }
     }
   },
-  "experiment_2_linear_transients": {
-    "area_arcmin2": 84.0,
-    "skycells_tested": [
-      "054m53x65y38",
-      "052m38x60y40",
-      "054m53x59y39",
-      "052m38x58y32"
-    ],
-    "verified_real_supernovae": 0,
-    "visual_inspection_finding": "All initial >10\u03c3 linear (Roman F062 \u2212 DES r) peaks resolved at 0.055\"/px into Roman 6-ray diffraction spikes (vs DES 4-ray spikes) around bright foreground stars or a saturated 14.3-mag star core."
-  },
-  "experiment_3_f062_dropouts": {
-    "total_dropouts_gt3mag": 19,
-    "top_dropouts": [
-      {
-        "field": "Abell 3128",
-        "skycell": "054m53x59y39",
-        "ra": 52.667335,
-        "dec": -52.718435,
-        "icrs": "03h30m40.16s -52d43m06.37s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.32,
-        "m_f106": 26.39,
-        "m_f146": 24.73,
-        "m_f158": 24.53,
-        "m_f213": 23.48,
-        "F062_minus_F213_lower_lim": 5.84,
-        "F158_minus_F213": 1.05,
-        "snr_f213": 58.1,
-        "conc_f213": 0.39,
-        "id": "GPUT-DROP-01"
+  "empirical_aperture_corrections": {
+    "GPUT-LENS-01": {
+      "F062": {
+        "n_stars": 52,
+        "encircled_energy_frac": 0.8224,
+        "apcorr_mag": -0.2123,
+        "median_fwhm_arcsec": 0.1498
       },
+      "F146": {
+        "n_stars": 66,
+        "encircled_energy_frac": 0.7472,
+        "apcorr_mag": -0.3164,
+        "median_fwhm_arcsec": 0.1415
+      },
+      "F158": {
+        "n_stars": 54,
+        "encircled_energy_frac": 0.7611,
+        "apcorr_mag": -0.2964,
+        "median_fwhm_arcsec": 0.1288
+      },
+      "F213": {
+        "n_stars": 35,
+        "encircled_energy_frac": 0.7096,
+        "apcorr_mag": -0.3725,
+        "median_fwhm_arcsec": null
+      }
+    },
+    "GPUT-LENS-02": {
+      "F062": {
+        "n_stars": 146,
+        "encircled_energy_frac": 0.7596,
+        "apcorr_mag": -0.2986,
+        "median_fwhm_arcsec": 0.146
+      },
+      "F146": {
+        "n_stars": 166,
+        "encircled_energy_frac": 0.7138,
+        "apcorr_mag": -0.3661,
+        "median_fwhm_arcsec": 0.1499
+      },
+      "F158": {
+        "n_stars": 126,
+        "encircled_energy_frac": 0.731,
+        "apcorr_mag": -0.3402,
+        "median_fwhm_arcsec": 0.1496
+      },
+      "F213": {
+        "n_stars": 49,
+        "encircled_energy_frac": 0.7307,
+        "apcorr_mag": -0.3407,
+        "median_fwhm_arcsec": 0.1339
+      }
+    },
+    "GPUT-LENS-03": {
+      "F062": {
+        "n_stars": 46,
+        "encircled_energy_frac": 0.74,
+        "apcorr_mag": -0.327,
+        "median_fwhm_arcsec": 0.1466
+      },
+      "F146": {
+        "n_stars": 100,
+        "encircled_energy_frac": 0.7027,
+        "apcorr_mag": -0.3831,
+        "median_fwhm_arcsec": 0.1426
+      },
+      "F158": {
+        "n_stars": 72,
+        "encircled_energy_frac": 0.7232,
+        "apcorr_mag": -0.3519,
+        "median_fwhm_arcsec": 0.1328
+      },
+      "F213": {
+        "n_stars": 34,
+        "encircled_energy_frac": 0.7117,
+        "apcorr_mag": -0.3692,
+        "median_fwhm_arcsec": 0.1257
+      }
+    },
+    "CTRL-NASA-A3128": {
+      "F062": {
+        "n_stars": 119,
+        "encircled_energy_frac": 0.7471,
+        "apcorr_mag": -0.3166,
+        "median_fwhm_arcsec": 0.1475
+      },
+      "F146": {
+        "n_stars": 152,
+        "encircled_energy_frac": 0.7079,
+        "apcorr_mag": -0.3751,
+        "median_fwhm_arcsec": 0.1475
+      },
+      "F158": {
+        "n_stars": 116,
+        "encircled_energy_frac": 0.7111,
+        "apcorr_mag": -0.3702,
+        "median_fwhm_arcsec": null
+      },
+      "F213": {
+        "n_stars": 40,
+        "encircled_energy_frac": 0.6967,
+        "apcorr_mag": -0.3925,
+        "median_fwhm_arcsec": null
+      }
+    }
+  },
+  "lens_audit": {
+    "GPUT-LENS-01": {
+      "icrs_gwcs": "03h24m01.05s -37d13m54.09s",
+      "ra_gwcs": 51.004377,
+      "dec_gwcs": -37.231691,
+      "status": "PROMISING_CANDIDATE",
+      "deflector_f062_minus_f158": 1.985,
+      "primary_arc_r_arcsec": 2.52,
+      "primary_arc_tangential_err_deg": 2.4,
+      "counter_knot_r_arcsec": 1.84,
+      "counter_knot_angle_deg": 186.9,
+      "primary_arc_phot": {
+        "f062_ab": 24.296,
+        "f062_err": 0.024,
+        "f062_snr_emp": 44.9,
+        "f158_ab": 23.647,
+        "f158_err": 0.025,
+        "f158_snr_emp": 42.7,
+        "color_f062_minus_f158": 0.65,
+        "color_err": 0.035
+      },
+      "counter_knot_phot": {
+        "f062_ab": 27.101,
+        "f062_err": 0.137,
+        "f062_snr_emp": 7.9,
+        "f158_ab": 26.67,
+        "f158_err": 0.164,
+        "f158_snr_emp": 6.6,
+        "color_f062_minus_f158": 0.43,
+        "color_err": 0.214
+      },
+      "sie_calibrated_1p1_to_3p2": {
+        "null_chi2_nu_calibrated": 2.774,
+        "sie_chi2_nu_calibrated": 0.835,
+        "delta_chi2_nu": 1.939,
+        "r2_weighted": 0.6955,
+        "theta_E_arcsec": 1.603,
+        "q_lens": 0.828,
+        "shear_gamma": 0.019,
+        "mu_annulus": 3.23,
+        "delensed_source_ab_mag": 25.05
+      }
+    },
+    "GPUT-LENS-02": {
+      "icrs_gwcs": "03h30m25.56s -52d44m02.76s",
+      "status": "RETRACTED_COLOR_MISMATCH",
+      "reason": "Knots sit at r=2.8-3.3\" (missed by earlier 2.6\" annulus) and have inconsistent (F062-F158) colors, pointing to unrelated foreground/background galaxies rather than multiple lensed images of one source.",
+      "knots": [
+        {
+          "knot": 1,
+          "r_arcsec": 2.9,
+          "xy": [
+            78,
+            52
+          ],
+          "color_f062_minus_f158": 0.317,
+          "color_err": 0.015
+        },
+        {
+          "knot": 2,
+          "r_arcsec": 3.15,
+          "xy": [
+            142,
+            61
+          ],
+          "color_f062_minus_f158": -0.33,
+          "color_err": 0.074
+        },
+        {
+          "knot": 3,
+          "r_arcsec": 2.94,
+          "xy": [
+            107,
+            47
+          ],
+          "color_f062_minus_f158": -1.103,
+          "color_err": 0.278
+        }
+      ]
+    }
+  },
+  "f062_dropout_census": {
+    "n_extended_galaxies": 41,
+    "n_compact_sources": 10,
+    "counts_by_skycell": {
+      "052m38x60y40": {
+        "field": "Fornax A (bg)",
+        "extended_dropouts": 12,
+        "compact_dropouts": 2
+      },
+      "054m53x59y39": {
+        "field": "Abell 3128",
+        "extended_dropouts": 5,
+        "compact_dropouts": 2
+      },
+      "052m38x58y32": {
+        "field": "Fornax A (bg)",
+        "extended_dropouts": 11,
+        "compact_dropouts": 5
+      },
+      "054m53x65y38": {
+        "field": "Abell 3128",
+        "extended_dropouts": 13,
+        "compact_dropouts": 1
+      }
+    },
+    "extended_galaxies": [
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.288864,
-        "dec": -37.411209,
-        "icrs": "03h21m09.33s -37d24m40.35s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.26,
-        "m_f106": null,
-        "m_f146": 25.08,
-        "m_f158": 24.67,
-        "m_f213": 23.66,
-        "F062_minus_F213_lower_lim": 5.6,
-        "F158_minus_F213": 1.0,
-        "snr_f213": 58.0,
-        "conc_f213": 0.4,
-        "id": "GPUT-DROP-02"
+        "ra_gwcs": 50.235551,
+        "dec_gwcs": -37.367297,
+        "icrs_gwcs": "03h20m56.53s -37d22m02.27s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 22.47,
+        "f158_ab": 22.54,
+        "f213_ab": 22.08,
+        "f062_minus_f213_lim": 6.27,
+        "f158_minus_f213": 0.45,
+        "snr_f158_emp": 190.2,
+        "snr_f213_emp": 156.1,
+        "conc_f158": -0.02,
+        "id": "GPUT-DRG-01"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.59527,
+        "dec_gwcs": -52.27496,
+        "icrs_gwcs": "03h30m22.86s -52d16m29.86s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 23.88,
+        "f158_ab": 23.54,
+        "f213_ab": 22.73,
+        "f062_minus_f213_lim": 6.06,
+        "f158_minus_f213": 0.81,
+        "snr_f158_emp": 108.3,
+        "snr_f213_emp": 105.6,
+        "conc_f158": 0.3,
+        "id": "GPUT-DRG-02"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x60y40",
-        "ra": 50.96671,
-        "dec": -37.213063,
-        "icrs": "03h23m52.01s -37d12m47.03s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.25,
-        "m_f106": null,
-        "m_f146": 25.16,
-        "m_f158": 24.76,
-        "m_f213": 23.74,
-        "F062_minus_F213_lower_lim": 5.51,
-        "F158_minus_F213": 1.02,
-        "snr_f213": 57.2,
-        "conc_f213": 0.41,
-        "id": "GPUT-DROP-03"
+        "ra_gwcs": 51.035308,
+        "dec_gwcs": -37.237774,
+        "icrs_gwcs": "03h24m08.47s -37d14m15.99s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 23.49,
+        "f158_ab": 23.04,
+        "f213_ab": 22.47,
+        "f062_minus_f213_lim": 5.74,
+        "f158_minus_f213": 0.57,
+        "snr_f158_emp": 121.7,
+        "snr_f213_emp": 103.5,
+        "conc_f158": 0.46,
+        "id": "GPUT-DRG-03"
       },
       {
         "field": "Abell 3128",
         "skycell": "054m53x59y39",
-        "ra": 52.628038,
-        "dec": -52.708241,
-        "icrs": "03h30m30.73s -52d42m29.67s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.23,
-        "m_f106": 26.42,
-        "m_f146": 24.94,
-        "m_f158": 24.66,
-        "m_f213": 23.79,
-        "F062_minus_F213_lower_lim": 5.44,
-        "F158_minus_F213": 0.86,
-        "snr_f213": 41.6,
-        "conc_f213": 0.3,
-        "id": "GPUT-DROP-04"
+        "ra_gwcs": 52.667335,
+        "dec_gwcs": -52.718435,
+        "icrs_gwcs": "03h30m40.16s -52d43m06.37s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.87,
+        "f146_ab": 24.73,
+        "f158_ab": 24.53,
+        "f213_ab": 23.48,
+        "f062_minus_f213_lim": 5.39,
+        "f158_minus_f213": 1.05,
+        "snr_f158_emp": 50.5,
+        "snr_f213_emp": 48.0,
+        "conc_f158": 0.36,
+        "id": "GPUT-DRG-04"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 51.030119,
+        "dec_gwcs": -37.243265,
+        "icrs_gwcs": "03h24m07.23s -37d14m35.75s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 24.13,
+        "f158_ab": 23.77,
+        "f213_ab": 23.05,
+        "f062_minus_f213_lim": 5.15,
+        "f158_minus_f213": 0.71,
+        "snr_f158_emp": 62.2,
+        "snr_f213_emp": 60.2,
+        "conc_f158": 0.39,
+        "id": "GPUT-DRG-05"
       },
       {
         "field": "Abell 3128",
         "skycell": "054m53x65y38",
-        "ra": 52.506531,
-        "dec": -52.26749,
-        "icrs": "03h30m01.57s -52d16m02.96s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 28.95,
-        "m_f106": 26.63,
-        "m_f146": 24.82,
-        "m_f158": 24.55,
-        "m_f213": 23.68,
-        "F062_minus_F213_lower_lim": 5.28,
-        "F158_minus_F213": 0.87,
-        "snr_f213": 37.8,
-        "conc_f213": 0.3,
-        "id": "GPUT-DROP-05"
+        "ra_gwcs": 52.539754,
+        "dec_gwcs": -52.306225,
+        "icrs_gwcs": "03h30m09.54s -52d18m22.41s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 24.48,
+        "f158_ab": 24.18,
+        "f213_ab": 23.66,
+        "f062_minus_f213_lim": 5.12,
+        "f158_minus_f213": 0.51,
+        "snr_f158_emp": 60.5,
+        "snr_f213_emp": 44.6,
+        "conc_f158": 0.37,
+        "id": "GPUT-DRG-06"
       },
       {
-        "field": "Fornax A (bg)",
-        "skycell": "052m38x58y32",
-        "ra": 50.257642,
-        "dec": -37.365868,
-        "icrs": "03h21m01.83s -37d21m57.12s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 28.45,
-        "m_f106": null,
-        "m_f146": 24.45,
-        "m_f158": 24.2,
-        "m_f213": 23.27,
-        "F062_minus_F213_lower_lim": 5.18,
-        "F158_minus_F213": 0.93,
-        "snr_f213": 36.2,
-        "conc_f213": 0.31,
-        "id": "GPUT-DROP-06"
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.506506,
+        "dec_gwcs": -52.267505,
+        "icrs_gwcs": "03h30m01.56s -52d16m03.02s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 24.83,
+        "f158_ab": 24.55,
+        "f213_ab": 23.67,
+        "f062_minus_f213_lim": 5.12,
+        "f158_minus_f213": 0.88,
+        "snr_f158_emp": 42.9,
+        "snr_f213_emp": 44.3,
+        "conc_f158": 0.31,
+        "id": "GPUT-DRG-07"
       },
       {
         "field": "Abell 3128",
         "skycell": "054m53x59y39",
-        "ra": 52.6396,
-        "dec": -52.711017,
-        "icrs": "03h30m33.50s -52d42m39.66s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.22,
-        "m_f106": null,
-        "m_f146": 25.51,
-        "m_f158": 25.12,
-        "m_f213": 24.06,
-        "F062_minus_F213_lower_lim": 5.16,
-        "F158_minus_F213": 1.06,
-        "snr_f213": 33.1,
-        "conc_f213": 0.34,
-        "id": "GPUT-DROP-07"
+        "ra_gwcs": 52.628039,
+        "dec_gwcs": -52.708226,
+        "icrs_gwcs": "03h30m30.73s -52d42m29.61s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.87,
+        "f146_ab": 24.95,
+        "f158_ab": 24.66,
+        "f213_ab": 23.78,
+        "f062_minus_f213_lim": 5.09,
+        "f158_minus_f213": 0.88,
+        "snr_f158_emp": 44.8,
+        "snr_f213_emp": 36.5,
+        "conc_f158": 0.28,
+        "id": "GPUT-DRG-08"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.973633,
+        "dec_gwcs": -37.262577,
+        "icrs_gwcs": "03h23m53.67s -37d15m45.28s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 23.9,
+        "f158_ab": 23.63,
+        "f213_ab": 23.31,
+        "f062_minus_f213_lim": 4.9,
+        "f158_minus_f213": 0.32,
+        "snr_f158_emp": 70.5,
+        "snr_f213_emp": 47.6,
+        "conc_f158": 0.46,
+        "id": "GPUT-DRG-09"
       },
       {
         "field": "Abell 3128",
         "skycell": "054m53x65y38",
-        "ra": 52.544348,
-        "dec": -52.253146,
-        "icrs": "03h30m10.64s -52d15m11.33s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.02,
-        "m_f106": 27.38,
-        "m_f146": 25.08,
-        "m_f158": 24.72,
-        "m_f213": 23.89,
-        "F062_minus_F213_lower_lim": 5.14,
-        "F158_minus_F213": 0.84,
-        "snr_f213": 34.5,
-        "conc_f213": 0.44,
-        "id": "GPUT-DROP-08"
-      },
-      {
-        "field": "Abell 3128",
-        "skycell": "054m53x65y38",
-        "ra": 52.519146,
-        "dec": -52.316508,
-        "icrs": "03h30m04.59s -52d18m59.43s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.17,
-        "m_f106": 27.66,
-        "m_f146": 25.8,
-        "m_f158": 25.52,
-        "m_f213": 24.17,
-        "F062_minus_F213_lower_lim": 5.0,
-        "F158_minus_F213": 1.35,
-        "snr_f213": 30.4,
-        "conc_f213": 0.27,
-        "id": "GPUT-DROP-09"
+        "ra_gwcs": 52.544348,
+        "dec_gwcs": -52.253146,
+        "icrs_gwcs": "03h30m10.64s -52d15m11.33s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.08,
+        "f158_ab": 24.72,
+        "f213_ab": 23.89,
+        "f062_minus_f213_lim": 4.9,
+        "f158_minus_f213": 0.84,
+        "snr_f158_emp": 36.6,
+        "snr_f213_emp": 36.4,
+        "conc_f158": 0.42,
+        "id": "GPUT-DRG-10"
       },
       {
         "field": "Abell 3128",
         "skycell": "054m53x59y39",
-        "ra": 52.652329,
-        "dec": -52.737851,
-        "icrs": "03h30m36.56s -52d44m16.26s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.23,
-        "m_f106": 27.76,
-        "m_f146": 25.89,
-        "m_f158": 25.51,
-        "m_f213": 24.34,
-        "F062_minus_F213_lower_lim": 4.89,
-        "F158_minus_F213": 1.17,
-        "snr_f213": 25.7,
-        "conc_f213": 0.44,
-        "id": "GPUT-DROP-10"
+        "ra_gwcs": 52.639625,
+        "dec_gwcs": -52.711033,
+        "icrs_gwcs": "03h30m33.51s -52d42m39.72s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.87,
+        "f146_ab": 25.47,
+        "f158_ab": 25.09,
+        "f213_ab": 24.03,
+        "f062_minus_f213_lim": 4.84,
+        "f158_minus_f213": 1.06,
+        "snr_f158_emp": 30.1,
+        "snr_f213_emp": 28.8,
+        "conc_f158": 0.34,
+        "id": "GPUT-DRG-11"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.577046,
+        "dec_gwcs": -52.317126,
+        "icrs_gwcs": "03h30m18.49s -52d19m01.66s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.0,
+        "f158_ab": 24.71,
+        "f213_ab": 24.04,
+        "f062_minus_f213_lim": 4.74,
+        "f158_minus_f213": 0.67,
+        "snr_f158_emp": 36.9,
+        "snr_f213_emp": 31.5,
+        "conc_f158": 0.3,
+        "id": "GPUT-DRG-12"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.254392,
-        "dec": -37.360858,
-        "icrs": "03h21m01.05s -37d21m39.09s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 28.45,
-        "m_f106": null,
-        "m_f146": 25.01,
-        "m_f158": 24.72,
-        "m_f213": 23.61,
-        "F062_minus_F213_lower_lim": 4.84,
-        "F158_minus_F213": 1.11,
-        "snr_f213": 27.1,
-        "conc_f213": 0.32
+        "ra_gwcs": 50.288883,
+        "dec_gwcs": -37.411209,
+        "icrs_gwcs": "03h21m09.33s -37d24m40.35s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.05,
+        "f158_ab": 24.65,
+        "f213_ab": 23.66,
+        "f062_minus_f213_lim": 4.7,
+        "f158_minus_f213": 0.99,
+        "snr_f158_emp": 27.3,
+        "snr_f213_emp": 36.7,
+        "conc_f158": 0.42,
+        "id": "GPUT-DRG-13"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.51917,
+        "dec_gwcs": -52.316524,
+        "icrs_gwcs": "03h30m04.60s -52d18m59.49s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.7,
+        "f158_ab": 25.41,
+        "f213_ab": 24.15,
+        "f062_minus_f213_lim": 4.64,
+        "f158_minus_f213": 1.26,
+        "snr_f158_emp": 19.5,
+        "snr_f213_emp": 28.5,
+        "conc_f158": 0.24,
+        "id": "GPUT-DRG-14"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.564252,
+        "dec_gwcs": -52.307273,
+        "icrs_gwcs": "03h30m15.42s -52d18m26.18s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.49,
+        "f158_ab": 25.13,
+        "f213_ab": 24.18,
+        "f062_minus_f213_lim": 4.61,
+        "f158_minus_f213": 0.95,
+        "snr_f158_emp": 25.1,
+        "snr_f213_emp": 27.8,
+        "conc_f158": 0.31,
+        "id": "GPUT-DRG-15"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.967748,
+        "dec_gwcs": -37.273956,
+        "icrs_gwcs": "03h23m52.26s -37d16m26.24s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 24.79,
+        "f158_ab": 24.47,
+        "f213_ab": 23.68,
+        "f062_minus_f213_lim": 4.53,
+        "f158_minus_f213": 0.79,
+        "snr_f158_emp": 32.7,
+        "snr_f213_emp": 34.0,
+        "conc_f158": 0.3,
+        "id": "GPUT-DRG-16"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x59y39",
+        "ra_gwcs": 52.652329,
+        "dec_gwcs": -52.737851,
+        "icrs_gwcs": "03h30m36.56s -52d44m16.26s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.87,
+        "f146_ab": 25.89,
+        "f158_ab": 25.51,
+        "f213_ab": 24.34,
+        "f062_minus_f213_lim": 4.53,
+        "f158_minus_f213": 1.17,
+        "snr_f158_emp": 20.5,
+        "snr_f213_emp": 21.8,
+        "conc_f158": 0.39,
+        "id": "GPUT-DRG-17"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x59y39",
+        "ra_gwcs": 52.659424,
+        "dec_gwcs": -52.75883,
+        "icrs_gwcs": "03h30m38.26s -52d45m31.79s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.87,
+        "f146_ab": 25.58,
+        "f158_ab": 25.3,
+        "f213_ab": 24.38,
+        "f062_minus_f213_lim": 4.49,
+        "f158_minus_f213": 0.92,
+        "snr_f158_emp": 24.7,
+        "snr_f213_emp": 21.0,
+        "conc_f158": 0.33,
+        "id": "GPUT-DRG-18"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.966729,
+        "dec_gwcs": -37.213078,
+        "icrs_gwcs": "03h23m52.01s -37d12m47.08s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 25.15,
+        "f158_ab": 24.74,
+        "f213_ab": 23.73,
+        "f062_minus_f213_lim": 4.47,
+        "f158_minus_f213": 1.0,
+        "snr_f158_emp": 25.5,
+        "snr_f213_emp": 32.3,
+        "conc_f158": 0.37,
+        "id": "GPUT-DRG-19"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.570036,
+        "dec_gwcs": -52.30076,
+        "icrs_gwcs": "03h30m16.81s -52d18m02.74s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.37,
+        "f158_ab": 25.06,
+        "f213_ab": 24.38,
+        "f062_minus_f213_lim": 4.41,
+        "f158_minus_f213": 0.68,
+        "snr_f158_emp": 26.9,
+        "snr_f213_emp": 23.2,
+        "conc_f158": 0.43,
+        "id": "GPUT-DRG-20"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.956719,
+        "dec_gwcs": -37.2115,
+        "icrs_gwcs": "03h23m49.61s -37d12m41.40s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 25.09,
+        "f158_ab": 24.75,
+        "f213_ab": 23.85,
+        "f062_minus_f213_lim": 4.35,
+        "f158_minus_f213": 0.9,
+        "snr_f158_emp": 25.2,
+        "snr_f213_emp": 28.9,
+        "conc_f158": 0.2,
+        "id": "GPUT-DRG-21"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.578798,
+        "dec_gwcs": -52.28712,
+        "icrs_gwcs": "03h30m18.91s -52d17m13.63s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.13,
+        "f158_ab": 24.88,
+        "f213_ab": 24.44,
+        "f062_minus_f213_lim": 4.35,
+        "f158_minus_f213": 0.44,
+        "snr_f158_emp": 31.6,
+        "snr_f213_emp": 21.9,
+        "conc_f158": 0.39,
+        "id": "GPUT-DRG-22"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.993257,
+        "dec_gwcs": -37.229754,
+        "icrs_gwcs": "03h23m58.38s -37d13m47.12s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 25.35,
+        "f158_ab": 25.04,
+        "f213_ab": 23.9,
+        "f062_minus_f213_lim": 4.3,
+        "f158_minus_f213": 1.14,
+        "snr_f158_emp": 19.3,
+        "snr_f213_emp": 27.6,
+        "conc_f158": 0.25,
+        "id": "GPUT-DRG-23"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.594972,
+        "dec_gwcs": -52.27181,
+        "icrs_gwcs": "03h30m22.79s -52d16m18.52s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.96,
+        "f158_ab": 25.52,
+        "f213_ab": 24.57,
+        "f062_minus_f213_lim": 4.22,
+        "f158_minus_f213": 0.95,
+        "snr_f158_emp": 17.5,
+        "snr_f213_emp": 19.3,
+        "conc_f158": 0.24,
+        "id": "GPUT-DRG-24"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.253442,
-        "dec": -37.386796,
-        "icrs": "03h21m00.83s -37d23m12.47s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.23,
-        "m_f106": null,
-        "m_f146": 24.66,
-        "m_f158": 24.3,
-        "m_f213": 24.43,
-        "F062_minus_F213_lower_lim": 4.8,
-        "F158_minus_F213": -0.13,
-        "snr_f213": 29.5,
-        "conc_f213": 0.58
+        "ra_gwcs": 50.235826,
+        "dec_gwcs": -37.351889,
+        "icrs_gwcs": "03h20m56.60s -37d21m06.80s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.13,
+        "f158_ab": 24.86,
+        "f213_ab": 24.16,
+        "f062_minus_f213_lim": 4.2,
+        "f158_minus_f213": 0.7,
+        "snr_f158_emp": 22.5,
+        "snr_f213_emp": 23.2,
+        "conc_f158": 0.45,
+        "id": "GPUT-DRG-25"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.993316,
+        "dec_gwcs": -37.215824,
+        "icrs_gwcs": "03h23m58.40s -37d12m56.97s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 25.34,
+        "f158_ab": 25.01,
+        "f213_ab": 24.04,
+        "f062_minus_f213_lim": 4.16,
+        "f158_minus_f213": 0.97,
+        "snr_f158_emp": 19.8,
+        "snr_f213_emp": 24.2,
+        "conc_f158": 0.24,
+        "id": "GPUT-DRG-26"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.998197,
+        "dec_gwcs": -37.267384,
+        "icrs_gwcs": "03h23m59.57s -37d16m02.58s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 24.68,
+        "f158_ab": 24.24,
+        "f213_ab": 24.13,
+        "f062_minus_f213_lim": 4.08,
+        "f158_minus_f213": 0.11,
+        "snr_f158_emp": 40.1,
+        "snr_f213_emp": 22.4,
+        "conc_f158": 0.48,
+        "id": "GPUT-DRG-27"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.547356,
+        "dec_gwcs": -52.276734,
+        "icrs_gwcs": "03h30m11.37s -52d16m36.24s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.35,
+        "f158_ab": 25.03,
+        "f213_ab": 24.8,
+        "f062_minus_f213_lim": 3.99,
+        "f158_minus_f213": 0.24,
+        "snr_f158_emp": 27.5,
+        "snr_f213_emp": 15.7,
+        "conc_f158": 0.38,
+        "id": "GPUT-DRG-28"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 51.027812,
+        "dec_gwcs": -37.223024,
+        "icrs_gwcs": "03h24m06.67s -37d13m22.89s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 25.05,
+        "f158_ab": 24.72,
+        "f213_ab": 24.31,
+        "f062_minus_f213_lim": 3.9,
+        "f158_minus_f213": 0.42,
+        "snr_f158_emp": 25.9,
+        "snr_f213_emp": 19.0,
+        "conc_f158": 0.32,
+        "id": "GPUT-DRG-29"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.554393,
+        "dec_gwcs": -52.291162,
+        "icrs_gwcs": "03h30m13.05s -52d17m28.18s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 25.7,
+        "f158_ab": 25.4,
+        "f213_ab": 24.92,
+        "f062_minus_f213_lim": 3.87,
+        "f158_minus_f213": 0.48,
+        "snr_f158_emp": 19.6,
+        "snr_f213_emp": 14.1,
+        "conc_f158": 0.24,
+        "id": "GPUT-DRG-30"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 51.023798,
+        "dec_gwcs": -37.236053,
+        "icrs_gwcs": "03h24m05.71s -37d14m09.79s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 25.34,
+        "f158_ab": 24.9,
+        "f213_ab": 24.39,
+        "f062_minus_f213_lim": 3.82,
+        "f158_minus_f213": 0.51,
+        "snr_f158_emp": 21.9,
+        "snr_f213_emp": 17.6,
+        "conc_f158": 0.36,
+        "id": "GPUT-DRG-31"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.299737,
-        "dec": -37.363442,
-        "icrs": "03h21m11.94s -37d21m48.39s",
-        "morph": "Extended Ultra-Red Galaxy",
-        "m_f062_2sig_lim": 29.35,
-        "m_f106": null,
-        "m_f146": 25.37,
-        "m_f158": 25.05,
-        "m_f213": 24.57,
-        "F062_minus_F213_lower_lim": 4.78,
-        "F158_minus_F213": 0.49,
-        "snr_f213": 27.3,
-        "conc_f213": 0.44
+        "ra_gwcs": 50.299699,
+        "dec_gwcs": -37.363426,
+        "icrs_gwcs": "03h21m11.93s -37d21m48.33s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.37,
+        "f158_ab": 25.04,
+        "f213_ab": 24.55,
+        "f062_minus_f213_lim": 3.81,
+        "f158_minus_f213": 0.49,
+        "snr_f158_emp": 19.1,
+        "snr_f213_emp": 16.2,
+        "conc_f158": 0.39,
+        "id": "GPUT-DRG-32"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.29603,
-        "dec": -37.378222,
-        "icrs": "03h21m11.05s -37d22m41.60s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.09,
-        "m_f106": null,
-        "m_f146": 24.86,
-        "m_f158": 24.55,
-        "m_f213": 24.65,
-        "F062_minus_F213_lower_lim": 4.44,
-        "F158_minus_F213": -0.1,
-        "snr_f213": 20.5,
-        "conc_f213": 0.59
+        "ra_gwcs": 50.29605,
+        "dec_gwcs": -37.378207,
+        "icrs_gwcs": "03h21m11.05s -37d22m41.55s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 24.88,
+        "f158_ab": 24.59,
+        "f213_ab": 24.62,
+        "f062_minus_f213_lim": 3.74,
+        "f158_minus_f213": -0.02,
+        "snr_f158_emp": 28.7,
+        "snr_f213_emp": 15.2,
+        "conc_f158": 0.48,
+        "id": "GPUT-DRG-33"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.607595,
+        "dec_gwcs": -52.293189,
+        "icrs_gwcs": "03h30m25.82s -52d17m35.48s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.79,
+        "f146_ab": 26.05,
+        "f158_ab": 25.64,
+        "f213_ab": 25.05,
+        "f062_minus_f213_lim": 3.74,
+        "f158_minus_f213": 0.59,
+        "snr_f158_emp": 15.7,
+        "snr_f213_emp": 12.5,
+        "conc_f158": 0.37,
+        "id": "GPUT-DRG-34"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.289103,
-        "dec": -37.365556,
-        "icrs": "03h21m09.38s -37d21m56.00s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.1,
-        "m_f106": null,
-        "m_f146": 24.8,
-        "m_f158": 24.51,
-        "m_f213": 24.67,
-        "F062_minus_F213_lower_lim": 4.43,
-        "F158_minus_F213": -0.16,
-        "snr_f213": 20.0,
-        "conc_f213": 0.63
+        "ra_gwcs": 50.255916,
+        "dec_gwcs": -37.41602,
+        "icrs_gwcs": "03h21m01.42s -37d24m57.67s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.61,
+        "f158_ab": 25.38,
+        "f213_ab": 24.64,
+        "f062_minus_f213_lim": 3.72,
+        "f158_minus_f213": 0.74,
+        "snr_f158_emp": 13.9,
+        "snr_f213_emp": 14.8,
+        "conc_f158": 0.35,
+        "id": "GPUT-DRG-35"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.295321,
-        "dec": -37.386003,
-        "icrs": "03h21m10.88s -37d23m09.61s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.26,
-        "m_f106": null,
-        "m_f146": 25.15,
-        "m_f158": 24.81,
-        "m_f213": 24.85,
-        "F062_minus_F213_lower_lim": 4.41,
-        "F158_minus_F213": -0.04,
-        "snr_f213": 20.4,
-        "conc_f213": 0.61
+        "ra_gwcs": 50.292974,
+        "dec_gwcs": -37.378242,
+        "icrs_gwcs": "03h21m10.31s -37d22m41.67s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.35,
+        "f158_ab": 24.95,
+        "f213_ab": 24.66,
+        "f062_minus_f213_lim": 3.69,
+        "f158_minus_f213": 0.28,
+        "snr_f158_emp": 20.7,
+        "snr_f213_emp": 14.5,
+        "conc_f158": 0.41,
+        "id": "GPUT-DRG-36"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.286013,
-        "dec": -37.387967,
-        "icrs": "03h21m08.64s -37d23m16.68s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.26,
-        "m_f106": null,
-        "m_f146": 25.24,
-        "m_f158": 24.92,
-        "m_f213": 24.9,
-        "F062_minus_F213_lower_lim": 4.35,
-        "F158_minus_F213": 0.02,
-        "snr_f213": 19.4,
-        "conc_f213": 0.56
+        "ra_gwcs": 50.25443,
+        "dec_gwcs": -37.41713,
+        "icrs_gwcs": "03h21m01.06s -37d25m01.67s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 24.92,
+        "f158_ab": 24.62,
+        "f213_ab": 24.72,
+        "f062_minus_f213_lim": 3.64,
+        "f158_minus_f213": -0.1,
+        "snr_f158_emp": 28.1,
+        "snr_f213_emp": 13.8,
+        "conc_f158": 0.47,
+        "id": "GPUT-DRG-37"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.26337,
-        "dec": -37.402622,
-        "icrs": "03h21m03.21s -37d24m09.44s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.26,
-        "m_f106": null,
-        "m_f146": 25.23,
-        "m_f158": 24.86,
-        "m_f213": 24.98,
-        "F062_minus_F213_lower_lim": 4.28,
-        "F158_minus_F213": -0.12,
-        "snr_f213": 18.1,
-        "conc_f213": 0.66
+        "ra_gwcs": 50.268252,
+        "dec_gwcs": -37.346786,
+        "icrs_gwcs": "03h21m04.38s -37d20m48.43s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.02,
+        "f158_ab": 24.66,
+        "f213_ab": 24.78,
+        "f062_minus_f213_lim": 3.58,
+        "f158_minus_f213": -0.11,
+        "snr_f158_emp": 26.9,
+        "snr_f213_emp": 13.1,
+        "conc_f158": 0.45,
+        "id": "GPUT-DRG-38"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 50.996781,
+        "dec_gwcs": -37.268534,
+        "icrs_gwcs": "03h23m59.23s -37d16m06.72s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.21,
+        "f146_ab": 26.29,
+        "f158_ab": 24.93,
+        "f213_ab": 24.63,
+        "f062_minus_f213_lim": 3.57,
+        "f158_minus_f213": 0.3,
+        "snr_f158_emp": 21.3,
+        "snr_f213_emp": 14.0,
+        "conc_f158": 0.43,
+        "id": "GPUT-DRG-39"
       },
       {
         "field": "Fornax A (bg)",
         "skycell": "052m38x58y32",
-        "ra": 50.299981,
-        "dec": -37.389091,
-        "icrs": "03h21m12.00s -37d23m20.73s",
-        "morph": "Compact / LRD-like",
-        "m_f062_2sig_lim": 29.26,
-        "m_f106": null,
-        "m_f146": 25.24,
-        "m_f158": 24.9,
-        "m_f213": 25.09,
-        "F062_minus_F213_lower_lim": 4.17,
-        "F158_minus_F213": -0.19,
-        "snr_f213": 16.5,
-        "conc_f213": 0.63
+        "ra_gwcs": 50.293116,
+        "dec_gwcs": -37.372653,
+        "icrs_gwcs": "03h21m10.35s -37d22m21.55s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.05,
+        "f158_ab": 24.79,
+        "f213_ab": 24.82,
+        "f062_minus_f213_lim": 3.54,
+        "f158_minus_f213": -0.02,
+        "snr_f158_emp": 23.8,
+        "snr_f213_emp": 12.6,
+        "conc_f158": 0.43,
+        "id": "GPUT-DRG-40"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x58y32",
+        "ra_gwcs": 50.249566,
+        "dec_gwcs": -37.366976,
+        "icrs_gwcs": "03h20m59.90s -37d22m01.11s",
+        "morphology": "Extended Ultra-Red Galaxy",
+        "f062_2sig_lim_emp_ab": 28.36,
+        "f146_ab": 25.85,
+        "f158_ab": 25.46,
+        "f213_ab": 24.81,
+        "f062_minus_f213_lim": 3.54,
+        "f158_minus_f213": 0.65,
+        "snr_f158_emp": 12.9,
+        "snr_f213_emp": 12.7,
+        "conc_f158": 0.46,
+        "id": "GPUT-DRG-41"
+      }
+    ],
+    "compact_sources": [
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x59y39",
+        "ra_gwcs": 52.652939,
+        "dec_gwcs": -52.719907,
+        "icrs_gwcs": "03h30m36.71s -52d43m11.67s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 29.17,
+        "f146_ab": 17.98,
+        "f158_ab": 17.7,
+        "f213_ab": 18.11,
+        "f062_minus_f213_lim": 11.06,
+        "f158_minus_f213": -0.41,
+        "snr_f158_emp": 37283.1,
+        "snr_f213_emp": 9241.3,
+        "conc_f158": 0.55,
+        "id": "GPUT-CMP-01"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 51.01435,
+        "dec_gwcs": -37.258649,
+        "icrs_gwcs": "03h24m03.44s -37d15m31.14s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.42,
+        "f146_ab": 24.9,
+        "f158_ab": 23.43,
+        "f213_ab": 22.42,
+        "f062_minus_f213_lim": 6.0,
+        "f158_minus_f213": 1.0,
+        "snr_f158_emp": 112.1,
+        "snr_f213_emp": 152.0,
+        "conc_f158": 0.65,
+        "id": "GPUT-CMP-02"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x58y32",
+        "ra_gwcs": 50.216819,
+        "dec_gwcs": -37.374712,
+        "icrs_gwcs": "03h20m52.04s -37d22m28.96s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.68,
+        "f146_ab": 23.99,
+        "f158_ab": 23.91,
+        "f213_ab": 22.7,
+        "f062_minus_f213_lim": 5.98,
+        "f158_minus_f213": 1.2,
+        "snr_f158_emp": 74.7,
+        "snr_f213_emp": 124.2,
+        "conc_f158": 0.92,
+        "id": "GPUT-CMP-03"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x65y38",
+        "ra_gwcs": 52.500902,
+        "dec_gwcs": -52.320968,
+        "icrs_gwcs": "03h30m00.22s -52d19m15.48s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 29.1,
+        "f146_ab": 24.06,
+        "f158_ab": 23.68,
+        "f213_ab": 23.26,
+        "f062_minus_f213_lim": 5.84,
+        "f158_minus_f213": 0.42,
+        "snr_f158_emp": 133.9,
+        "snr_f213_emp": 92.7,
+        "conc_f158": 0.48,
+        "id": "GPUT-CMP-04"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x58y32",
+        "ra_gwcs": 50.280573,
+        "dec_gwcs": -37.353372,
+        "icrs_gwcs": "03h21m07.34s -37d21m12.14s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.68,
+        "f146_ab": 23.4,
+        "f158_ab": 23.31,
+        "f213_ab": 23.79,
+        "f062_minus_f213_lim": 4.89,
+        "f158_minus_f213": -0.48,
+        "snr_f158_emp": 129.0,
+        "snr_f213_emp": 45.7,
+        "conc_f158": 0.58,
+        "id": "GPUT-CMP-05"
+      },
+      {
+        "field": "Abell 3128",
+        "skycell": "054m53x59y39",
+        "ra_gwcs": 52.644915,
+        "dec_gwcs": -52.708786,
+        "icrs_gwcs": "03h30m34.78s -52d42m31.63s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 29.17,
+        "f146_ab": 25.69,
+        "f158_ab": 25.27,
+        "f213_ab": 24.65,
+        "f062_minus_f213_lim": 4.52,
+        "f158_minus_f213": 0.62,
+        "snr_f158_emp": 35.0,
+        "snr_f213_emp": 22.4,
+        "conc_f158": 0.5,
+        "id": "GPUT-CMP-06"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x60y40",
+        "ra_gwcs": 51.003771,
+        "dec_gwcs": -37.266786,
+        "icrs_gwcs": "03h24m00.90s -37d16m00.43s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.42,
+        "f146_ab": 24.81,
+        "f158_ab": 23.35,
+        "f213_ab": 23.94,
+        "f062_minus_f213_lim": 4.48,
+        "f158_minus_f213": -0.58,
+        "snr_f158_emp": 119.6,
+        "snr_f213_emp": 37.6,
+        "conc_f158": 0.98,
+        "id": "GPUT-CMP-07"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x58y32",
+        "ra_gwcs": 50.302966,
+        "dec_gwcs": -37.417818,
+        "icrs_gwcs": "03h21m12.71s -37d25m04.14s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.68,
+        "f146_ab": 25.49,
+        "f158_ab": 25.03,
+        "f213_ab": 25.04,
+        "f062_minus_f213_lim": 3.65,
+        "f158_minus_f213": -0.01,
+        "snr_f158_emp": 26.6,
+        "snr_f213_emp": 14.5,
+        "conc_f158": 0.59,
+        "id": "GPUT-CMP-08"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x58y32",
+        "ra_gwcs": 50.289122,
+        "dec_gwcs": -37.365557,
+        "icrs_gwcs": "03h21m09.39s -37d21m56.00s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.68,
+        "f146_ab": 25.2,
+        "f158_ab": 24.89,
+        "f213_ab": 25.03,
+        "f062_minus_f213_lim": 3.65,
+        "f158_minus_f213": -0.15,
+        "snr_f158_emp": 30.3,
+        "snr_f213_emp": 14.5,
+        "conc_f158": 0.55,
+        "id": "GPUT-CMP-09"
+      },
+      {
+        "field": "Fornax A (bg)",
+        "skycell": "052m38x58y32",
+        "ra_gwcs": 50.252368,
+        "dec_gwcs": -37.416505,
+        "icrs_gwcs": "03h21m00.57s -37d24m59.42s",
+        "morphology": "Compact (Point-like)",
+        "f062_2sig_lim_emp_ab": 28.68,
+        "f146_ab": 25.41,
+        "f158_ab": 25.18,
+        "f213_ab": 25.17,
+        "f062_minus_f213_lim": 3.51,
+        "f158_minus_f213": 0.01,
+        "snr_f158_emp": 23.1,
+        "snr_f213_emp": 12.8,
+        "conc_f158": 0.53,
+        "id": "GPUT-CMP-10"
       }
     ]
-  },
-  "experiment_4_fornax_linear_halo": {
-    "sky_mjysr": {
-      "F158": 0.25795,
-      "F213": 1.29171
-    },
-    "radial_profile": [
-      {
-        "r_kpc": 0.75,
-        "mu_f158_ab_arcsec2": 15.947,
-        "mu_f213_ab_arcsec2": 16.112,
-        "color_F158_minus_F213": -0.166
-      },
-      {
-        "r_kpc": 1.25,
-        "mu_f158_ab_arcsec2": 16.601,
-        "mu_f213_ab_arcsec2": 16.773,
-        "color_F158_minus_F213": -0.172
-      },
-      {
-        "r_kpc": 1.75,
-        "mu_f158_ab_arcsec2": 17.094,
-        "mu_f213_ab_arcsec2": 17.277,
-        "color_F158_minus_F213": -0.183
-      },
-      {
-        "r_kpc": 2.25,
-        "mu_f158_ab_arcsec2": 17.473,
-        "mu_f213_ab_arcsec2": 17.661,
-        "color_F158_minus_F213": -0.188
-      },
-      {
-        "r_kpc": 2.75,
-        "mu_f158_ab_arcsec2": 17.819,
-        "mu_f213_ab_arcsec2": 18.011,
-        "color_F158_minus_F213": -0.191
-      },
-      {
-        "r_kpc": 3.25,
-        "mu_f158_ab_arcsec2": 18.085,
-        "mu_f213_ab_arcsec2": 18.282,
-        "color_F158_minus_F213": -0.196
-      },
-      {
-        "r_kpc": 3.75,
-        "mu_f158_ab_arcsec2": 18.285,
-        "mu_f213_ab_arcsec2": 18.484,
-        "color_F158_minus_F213": -0.199
-      },
-      {
-        "r_kpc": 4.25,
-        "mu_f158_ab_arcsec2": 18.474,
-        "mu_f213_ab_arcsec2": 18.676,
-        "color_F158_minus_F213": -0.202
-      },
-      {
-        "r_kpc": 4.75,
-        "mu_f158_ab_arcsec2": 18.666,
-        "mu_f213_ab_arcsec2": 18.872,
-        "color_F158_minus_F213": -0.205
-      },
-      {
-        "r_kpc": 5.25,
-        "mu_f158_ab_arcsec2": 18.852,
-        "mu_f213_ab_arcsec2": 19.065,
-        "color_F158_minus_F213": -0.213
-      },
-      {
-        "r_kpc": 5.75,
-        "mu_f158_ab_arcsec2": 19.016,
-        "mu_f213_ab_arcsec2": 19.231,
-        "color_F158_minus_F213": -0.216
-      },
-      {
-        "r_kpc": 6.25,
-        "mu_f158_ab_arcsec2": 19.18,
-        "mu_f213_ab_arcsec2": 19.4,
-        "color_F158_minus_F213": -0.221
-      },
-      {
-        "r_kpc": 6.75,
-        "mu_f158_ab_arcsec2": 19.348,
-        "mu_f213_ab_arcsec2": 19.573,
-        "color_F158_minus_F213": -0.225
-      },
-      {
-        "r_kpc": 7.25,
-        "mu_f158_ab_arcsec2": 19.501,
-        "mu_f213_ab_arcsec2": 19.733,
-        "color_F158_minus_F213": -0.232
-      },
-      {
-        "r_kpc": 7.75,
-        "mu_f158_ab_arcsec2": 19.624,
-        "mu_f213_ab_arcsec2": 19.86,
-        "color_F158_minus_F213": -0.236
-      },
-      {
-        "r_kpc": 8.25,
-        "mu_f158_ab_arcsec2": 19.731,
-        "mu_f213_ab_arcsec2": 19.974,
-        "color_F158_minus_F213": -0.243
-      },
-      {
-        "r_kpc": 8.75,
-        "mu_f158_ab_arcsec2": 19.825,
-        "mu_f213_ab_arcsec2": 20.074,
-        "color_F158_minus_F213": -0.249
-      },
-      {
-        "r_kpc": 9.25,
-        "mu_f158_ab_arcsec2": 19.944,
-        "mu_f213_ab_arcsec2": 20.201,
-        "color_F158_minus_F213": -0.257
-      },
-      {
-        "r_kpc": 9.75,
-        "mu_f158_ab_arcsec2": 20.06,
-        "mu_f213_ab_arcsec2": 20.325,
-        "color_F158_minus_F213": -0.265
-      },
-      {
-        "r_kpc": 10.25,
-        "mu_f158_ab_arcsec2": 20.162,
-        "mu_f213_ab_arcsec2": 20.436,
-        "color_F158_minus_F213": -0.274
-      },
-      {
-        "r_kpc": 10.75,
-        "mu_f158_ab_arcsec2": 20.247,
-        "mu_f213_ab_arcsec2": 20.529,
-        "color_F158_minus_F213": -0.282
-      },
-      {
-        "r_kpc": 11.25,
-        "mu_f158_ab_arcsec2": 20.329,
-        "mu_f213_ab_arcsec2": 20.618,
-        "color_F158_minus_F213": -0.289
-      },
-      {
-        "r_kpc": 11.75,
-        "mu_f158_ab_arcsec2": 20.419,
-        "mu_f213_ab_arcsec2": 20.714,
-        "color_F158_minus_F213": -0.295
-      },
-      {
-        "r_kpc": 12.25,
-        "mu_f158_ab_arcsec2": 20.53,
-        "mu_f213_ab_arcsec2": 20.836,
-        "color_F158_minus_F213": -0.306
-      },
-      {
-        "r_kpc": 12.75,
-        "mu_f158_ab_arcsec2": 20.649,
-        "mu_f213_ab_arcsec2": 20.969,
-        "color_F158_minus_F213": -0.32
-      },
-      {
-        "r_kpc": 13.25,
-        "mu_f158_ab_arcsec2": 20.755,
-        "mu_f213_ab_arcsec2": 21.086,
-        "color_F158_minus_F213": -0.332
-      }
-    ]
-  },
-  "gput_tdwarf_01_deep_verification": {
-    "target": {
-      "F062": {
-        "ra": 50.280583,
-        "dec": -37.353386,
-        "icrs": "03h21m07.340s -37d21m12.190s",
-        "ab_mag": null,
-        "ab_2sig_lim": 29.325,
-        "snr": -0.2
-      },
-      "F146": {
-        "ra": 50.2805787,
-        "dec": -37.3533908,
-        "icrs": "03h21m07.339s -37d21m12.207s",
-        "ab_mag": 23.012,
-        "ab_2sig_lim": 28.67,
-        "snr": 366.8
-      },
-      "F158": {
-        "ra": 50.2805801,
-        "dec": -37.3533892,
-        "icrs": "03h21m07.339s -37d21m12.201s",
-        "ab_mag": 22.956,
-        "ab_2sig_lim": 28.023,
-        "snr": 212.8
-      },
-      "F213": {
-        "ra": 50.2805801,
-        "dec": -37.3533861,
-        "icrs": "03h21m07.339s -37d21m12.190s",
-        "ab_mag": 23.431,
-        "ab_2sig_lim": 27.34,
-        "snr": 73.2
-      }
-    },
-    "sw_neighbor": {
-      "F062": {
-        "ab_mag": 25.158,
-        "snr": 63.6
-      },
-      "F146": {
-        "ab_mag": 21.157,
-        "snr": 1024.9
-      },
-      "F158": {
-        "ab_mag": 21.069,
-        "snr": 617.4
-      },
-      "F213": {
-        "ab_mag": 21.206,
-        "snr": 349.2
-      }
-    },
-    "timestamps": {
-      "F062": {
-        "time_first": "2026-11-10T17:48:40.126",
-        "time_last": "2026-11-10T21:39:09.646",
-        "max_exptime_s": 7210.4
-      },
-      "F146": {
-        "time_first": "2026-11-10T23:39:09.307",
-        "time_last": "2026-11-11T01:36:28.953",
-        "max_exptime_s": 3605.2
-      },
-      "F158": {
-        "time_first": "2026-11-10T21:40:43.704",
-        "time_last": "2026-11-10T23:38:00.227",
-        "max_exptime_s": 3605.2
-      },
-      "F213": {
-        "time_first": "2026-11-10T15:35:20.063",
-        "time_last": "2026-11-10T17:46:53.579",
-        "max_exptime_s": 4079.6
-      }
-    },
-    "shift_F146_F158_mas": 7.02,
-    "shift_F146_F213_mas": 17.39,
-    "shift_F158_F213_mas": 11.16
   }
 }
