@@ -6,7 +6,7 @@ On **December 7, 2026**, NASA released the First Images from the **Nancy Grace R
 
 This repository is a hobbyist-built **"GPU telescope"** experiment: what happens when you take a standard cloud GPU (one NVIDIA L4 on Google Colab — total compute cost **~2.5 Compute Units / a couple of dollars**), build custom PyTorch image filters, star-strippers, self-supervised vision embeddings (`DINOv2-Large`), differentiable ray-tracing, and open vision-language referees (`Gemma-4-26B`), and let them explore billions of pixels?
 
-> **Honest disclaimer up front:** We are hobbyists running on NASA/STScI's **full native `100%` resolution (`0.11″/px`) mosaics** (up to 3.2 gigapixels), which have Roman's real detector sharpness — *but* they are still **8-bit RGB stretched press JPEGs**, not raw linear single-filter telescope science files (**MAST `_cal.asdf`**, which STScI uses instead of FITS). Everything interesting we found is a **candidate** until verified on linear MAST `_cal.asdf` science frames and spectra — and half the fun of this project was catching our own illusions when we zoomed in 16×!
+> **Honest disclaimer up front:** We are hobbyists pointing consumer GPUs at public Roman data. We started on NASA/STScI's **full native `100%` resolution (`0.11″/px`, up to 3.2-gigapixel) press mosaics**, and then leveled up directly onto **official STScI MAST Level-3 calibrated linear science files (`_coadd.asdf`, drizzled at `0.055″/px` — 2× sharper linearly / 4× more pixels than the press mosaics!)**, released publicly on MAST on December 8, 2026 (`MJy/sr` linear fluxes, real pixel error maps, and `gwcs` astrometry). Even with calibrated MAST science files, every object here remains a **photometric candidate** until confirmed with spectroscopy — and half the fun of this project was catching our own illusions when we zoomed in sharper!
 
 ### 💡 In Plain English: What Is This Project Actually Doing?
 - **Why these photos are wild:** Imagine a camera as sharp as the Hubble Space Telescope, except every snapshot captures **100× more sky** — like switching from looking through a drinking straw to looking through a panoramic windshield. A single image can pack **3.2 billion pixels**, way too big for a human to pan around by hand.
@@ -27,7 +27,57 @@ Instead of just feeding downsampled thumbnails to an AI and hoping for the best,
 
 ---
 
-## ✨ What Popped Out (The Coolest Verified Finds)
+## ⚡ Level 2: Real STScI MAST Linear Science Files (`0.055″/px` `_coadd.asdf`)
+
+On **December 8, 2026** (one day after the press release), STScI made the real calibrated **Roman WFI Level-3 science coadds (`_coadd.asdf`)** public on MAST (e.g., PID `1060` Fornax A, PID `1061` Abell 3128). Instead of 8-bit stretched RGB JPEGs, these give you **5,000 × 5,000 linear `float32` photon brightness (`MJy/sr`)** in **4 to 5 separate optical + near-infrared filters** (`F062` `0.62 μm`, `F106` `1.06 μm`, `F146` `1.46 μm`, `F158` `1.58 μm`, `F213` `2.13 μm`), real pixel-by-pixel noise (`err`), exact mission `gwcs` coordinates, and **`0.055″/px` drizzled pixels** — **2× sharper linearly (4× more pixels)** than NASA's `100%` press mosaics!
+
+We pulled **20 live MAST `_coadd.asdf` skycells (~9.6 GB)** onto our Colab L4 GPU (`src/08_mast_asdf_science_validation.py`) and ran four real linear-flux experiments. Here is what popped out:
+
+### 🌟 A. `GPUT-TDWARF-01` — An Uncatalogued Ultracool Brown Dwarf (or `z ~ 6` Quasar) Candidate!
+Scanning `84 arcmin²` of `0.055″/px` linear skycells for objects that are **completely invisible in ~2 hours of optical red light (`F062`)** yet blazing bright in infrared (`F158` + `F213`) surfaced one extraordinary razor-sharp point source at **`03h21m07.339s -37d21m12.201s`** (`Fornax A` background, skycell `052m38x58y32`):
+
+![GPUT-TDWARF-01 Multi-Band MAST Linear ASDF Verification](assets/mast_tdwarf01_discovery.jpg)
+
+> **What does this actually mean?** Stars like our Sun glow brightest in visible light, so they show up brightly in `F062` (optical red). **Brown dwarfs** ("failed stars" too small to fuse hydrogen) cool down to oven-like temperatures (`~800–1,050 K`) where they emit almost zero visible light, glow in near-infrared (`1.58 μm`), and form **methane (`CH₄`) clouds** in their atmospheres that specifically swallow `2.13 μm` light — creating a distinctive cliff + dip spectrum. `GPUT-TDWARF-01` drops by **more than 350× in brightness** into optical `F062` (`>6.37 AB mag` cliff), then **dips 36% at `2.13 μm`** (`F158 − F213 = −0.48 AB`) — the classic methane-absorption fingerprint of an **ultracool mid-to-late T-dwarf** roughly ~200–450 parsecs away in the Milky Way halo/thick disk (with an alternative extragalactic possibility of a compact `z ~ 6` quasar).
+
+**Verification checklist on real MAST `_coadd.asdf` data (`src/09_tdwarf01_verification.py`):**
+- **Completely uncatalogued (`0/5`):** Zero entries within `3″` in **NED**, **ESA Gaia DR3**, **DES DR2**, **VHS DR5**, and **AllWISE**.
+- **Calibrated 4-band AB photometry (zero bad/NaN pixels):**
+  - `F062` (`0.62 μm`, `7,210s`): **Undetected (`−0.2σ`, `>29.33 AB` 2σ limit)**
+  - `F146` (`1.46 μm`, `3,605s`): **`23.012 AB` (`366.8σ`)**
+  - `F158` (`1.58 μm`, `3,605s`): **`22.956 AB` (`212.8σ`)**
+  - `F213` (`2.13 μm`, `4,080s`): **`23.431 AB` (`73.2σ`)** → **`(F062 − F158) > +6.37 AB`**, **`(F158 − F213) = −0.475 AB`**
+- **Unresolved point source:** Measured `FWHM = 0.146″` (`F146`) and `0.150″` (`F158`), matching real field stars in the same skycell (`0.138″` / `0.144″`).
+- **100% stationary across 10 hours (rules out asteroids, cosmic rays, flares & persistence):** Observed in `F213` (15:35–17:46 UTC) → `F062` (17:48–21:39 UTC, right in the middle!) → `F158` (21:40–23:38 UTC) → `F146` (23:39–01:36 UTC) on Nov 10–11, 2026; sub-pixel centroid moved by only **`7.0–11.2 milliarcseconds`** across all three IR filters! *(Bonus note: a red `F158 = 21.07 AB` neighbor sits `1.74″` SW — worth checking for common proper motion in future Roman epochs!)*
+
+---
+
+### 🌌 B. `19` Uncatalogued Optically-Dark Ultra-Red Galaxies (`F062`-Dropouts)
+In the exact same `84 arcmin²` search (`catalogs/mast_f062_dropouts.csv`), we found **19 extended galaxies** that are **completely invisible (`<2σ`, `>28.4–29.3 AB`) in ~2 hours of optical `F062`** yet shine at **`30σ–58σ`** in `F158` and `F213` — dropping **`>5.1 to 5.8 AB magnitudes`** from `2.13 μm` to `0.62 μm`! Every single one of the top 7 checked has **`0` entries in AllWISE, DES DR2, VHS, and Gaia DR3**:
+
+![Ultra-Deep F062-Dropouts on Real Linear MAST Roman Coadds](assets/mast_f062_dropouts_ultradeep.jpg)
+
+> **What does this actually mean?** Galaxies that vanish in deep optical light (`0.62 μm`) but glow brightly in near-infrared (`1.58–2.13 μm`, getting *brighter* at longer wavelengths with `F158 − F213 ≈ +0.8 to +1.1 mag`) are the exact kind of **"optical-dark" / "HST-dark" galaxies** JWST made famous — either massive ancient starburst galaxies (`z ~ 3–5`) choked with cosmic dust that absorbs visible light, or ultra-distant early-universe galaxies whose light has been stretched far into the infrared by cosmic expansion. Roman's wide field finds dozens of them effortlessly in a single pointing.
+
+---
+
+### 🔬 C. `0.055″/px` Linear Multi-Band Strong-Lens Validation (Two Confirmed, One Honestly Reclassified!)
+We took our top 3 gravitational-lens candidates from the `0.11″/px` JPEG hunt + NASA's Abell 3128 control lens, pulled their **4-to-5-band `0.055″/px` linear MAST `_coadd.asdf` skycells**, subtracted a GPU-fitted 2D elliptical Sérsic deflector model, measured **calibrated AB SEDs separately for the foreground galaxy vs. the blue arc**, and ran **true `1/err²` variance-weighted PyTorch SIE+Shear ray-tracing**:
+
+![STScI MAST Roman L3 0.055"/px Linear Multi-Band Strong-Lens Validation](assets/mast_asdf_lens_validation.jpg)
+
+- **`GPUT-LENS-01` (`03h24m01.05s -37d13m54.09s` — ZERO NED entry!) — VALIDATED!**
+  - Detected at **`50σ`** in linear `F062`. The foreground galaxy is a classic red passive elliptical (`F062 − F158 = +1.99 AB`), while the curved arc is **`1.43 AB mag` bluer** (`F062 − F158 = +0.56 AB`) — matching NASA's official Abell 3128 control lens (`Δ = +1.54 mag`)!
+  - Our inverse-variance-weighted linear SIE+Shear model (`θ_E = 2.38″`, `q = 0.78`, `γ = 0.08`, **`μ = 6.0×`**, de-lensed intrinsic source `m_src = 26.9 AB`) hits **`χ²_ν = 0.37`**, **`R²_w = 58.7%`**, and predicts **both** the primary arc AND the faint lower-left counter-knot!
+- **`GPUT-LENS-02` (`03h30m25.55s -52d44m02.75s`, Abell 3128) — VALIDATED!**
+  - Ultra-red massive elliptical (`F062 − F158 = +2.35 AB`, `F158 = 19.28 AB`) with faint blue lensed knots **`1.36 AB mag` bluer** (`17.5σ` in `F062`, `θ_E = 1.69″`, `χ²_ν = 0.28`).
+- **`GPUT-LENS-03` (`03h21m13.61s -37d24m31.72s`, Fornax A bg) — HONESTLY RECLASSIFIED AT `0.055″/px`!**
+  - Zooming 2× sharper than the press JPEG reveals **two symmetric blue spiral arms winding directly out of the golden barred core** into an outer ring (`171σ`). Almost certainly a gorgeous compact barred outer-ring star-forming galaxy `(R)SB`, *not* an Einstein ring!
+- **Bonus — Fornax A Core Linear `(F158 − F213)` Profile:** Measuring true `MJy/sr` linear flux on skycell `052m38x60y36` (minus true off-source sky 18′ away: `F158 = 0.258`, `F213 = 1.292 MJy/sr`) confirmed a **strictly monotonic bluing gradient** from `r = 0.75 kpc` (`−0.166 AB`) out to `r = 12.75 kpc` (`−0.320 AB`), independently verifying our JPEG pedestal falsification below!
+
+---
+
+## ✨ Level 1: Gigapixel Native-Mosaic Finds (`0.11″/px` Press Masters)
 
 ### 1. Native `0.11″/px` Gravitational Lens Candidates (Calibrated Against NASA's Own Lens)
 When massive amber elliptical galaxies sit right in front of much more distant blue star-forming galaxies, gravity acts like the bottom of a wineglass — stretching the distant galaxy into a delicate, razor-thin curved blue arc (**"Einstein arc"**).
@@ -116,7 +166,7 @@ When we measured `181,200` empty far-sky pixels (`r > 95 kpc`), we caught the cu
 
 ![Fornax A Far-Sky Pedestal Subtraction Falsification](assets/fornax_sky_pedestal_falsification.jpg)
 
-We also tested **Roman Dec-2026 vs. Archival DES DR10 difference imaging** for live supernovae (returned `0` clean hits on 8-bit stretched JPEGs — needs raw linear MAST `_cal.asdf` science frames!) and **Fornax A ultra-diffuse ghost-galaxy lifting** (limited by `2,000-px`-long rainbow diffraction wings from `G < 10` stars). Every single null result and limit is documented in [`catalogs/falsification_ledger.json`](catalogs/falsification_ledger.json).
+We also tested **Roman Dec-2026 vs. Archival DES DR10 difference imaging** for live supernovae — first on 8-bit JPEGs, and then **on real linear `0.055″/px` MAST `F062` (`0.62 μm`) vs. linear float32 DES DR10 `r`-band (`0.64 μm`) FITS** across `84 arcmin²` (`src/08_mast_asdf_science_validation.py`). Both returned **`0` verified supernovae**: on the linear data, visual inspection at `0.055″/px` caught that every `12σ–38σ` residual peak was actually **Roman's 6-ray diffraction spikes** (which sit at different angles than DES's 4-ray spikes, so subtracting Roman − DES lights up star spikes like fake supernovae!) or a saturated `14.3`-mag star core. Similarly, **Fornax A ultra-diffuse ghost-galaxy lifting** was limited by `2,000-px`-long rainbow diffraction wings from `G < 10` stars, and **`GPUT-LENS-03`** resolved from a "300° Einstein ring" at `0.11″/px` into a barred outer-ring spiral galaxy at `0.055″/px`. Every single null result and reclassification is logged in [`catalogs/falsification_ledger.json`](catalogs/falsification_ledger.json).
 
 ---
 
@@ -126,19 +176,23 @@ We also tested **Roman Dec-2026 vs. Archival DES DR10 difference imaging** for l
 gputelescope/
 ├── README.md                              # You are here
 ├── assets/                                # Web-optimized high-resolution figures (all <900 KB)
-├── catalogs/                              # Machine-readable CSV & JSON tables with Gaia-DR3 RA/Dec
+├── catalogs/                              # Machine-readable CSV & JSON tables with Gaia-DR3 & Roman gwcs RA/Dec
+│   ├── mast_asdf_science_results.json     # Real 0.055"/px MAST linear AB photometry, SIE χ²_ν, T-dwarf & halo
+│   ├── mast_f062_dropouts.csv             # GPUT-TDWARF-01 + 19 uncatalogued optically-dark F062-dropouts
 │   ├── native_lens_candidates.{csv,json}  # Native 0.11"/px SIE-modeled strong-lens candidates
 │   ├── through_lmc_galaxies.{csv,json}    # 10 verified through-LMC galaxies + GLADE2 misclassification
 │   ├── wcs_gaia_solutions.json            # Sub-arcsecond Gaia DR3 plate-solving coefficients
-│   └── falsification_ledger.json          # Transparent record of debunked & limited experiments
-├── src/                                   # Reproducible PyTorch / Astropy scripts (auto-fetch public NASA URLs)
+│   └── falsification_ledger.json          # Transparent record of debunked & reclassified experiments
+├── src/                                   # Reproducible PyTorch / Astropy / ASDF scripts
 │   ├── 01_gaia_astrometry.py              # Gaia DR3 blind star-triangle plate solving
 │   ├── 02_native_lens_hunt.py             # Native 0.11"/px polar-unwrapped thin-arc lens hunter
 │   ├── 03_native_sie_and_lmc_census.py    # GPU differentiable SIE ray-tracing + LMC star-stripping
 │   ├── 04_orion_proplyds_and_lmc.py       # 3.2-GP Orion proplyd/HH-jet hunter + Hi-Res LMC
 │   ├── 05_calibrated_v2_hunts.py          # Roman-vs-DES difference imaging + Fornax UDG lift
 │   ├── 06_fornax_falsification_and_ned.py # Sky-pedestal falsification & NED/VizieR cross-matching
-│   └── 07_vlm_referee_gemma4.py           # Blind Gemma-4-26B-A4B-it referee via CUDA llama-server
+│   ├── 07_vlm_referee_gemma4.py           # Blind Gemma-4-26B-A4B-it referee via CUDA llama-server
+│   ├── 08_mast_asdf_science_validation.py # Real 0.055"/px STScI MAST _coadd.asdf linear GPU pipeline
+│   └── 09_tdwarf01_verification.py        # Multi-epoch stationarity & PSF FWHM check for GPUT-TDWARF-01
 ├── pyproject.toml                         # Dependencies (PyTorch, Astropy, Astroquery, SciPy, Pillow)
 └── LICENSE                                # MIT
 ```
@@ -164,6 +218,10 @@ uv run python src/03_native_sie_and_lmc_census.py
 
 # 4. Run the 3.2-GP Orion proplyd/jet hunt & Hi-Res LMC census (~90s on GPU)
 uv run python src/04_orion_proplyds_and_lmc.py
+
+# 5. Level 2: Pull 20 real 0.055"/px STScI MAST _coadd.asdf science files & run linear validation (~3 min on GPU)
+uv run python src/08_mast_asdf_science_validation.py
+uv run python src/09_tdwarf01_verification.py
 ```
 
 ---

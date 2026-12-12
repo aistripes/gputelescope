@@ -1,16 +1,20 @@
 [project]
 name = "gputelescope"
 version = "0.1.0"
-description = "GPU-accelerated native-resolution (0.11\"/px) astronomical data mining, differentiable strong-lensing SIE modeling, and scientific falsification across NASA's Nancy Grace Roman Space Telescope First Images."
+description = "GPU-accelerated exploration of NASA's gigapixel Nancy Grace Roman Space Telescope First Images and official STScI MAST linear 0.055\"/px ASDF science coadds."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
+    "asdf>=3.5",
+    "asdf-astropy>=0.6",
     "astropy>=6.1",
     "astroquery>=0.4.7",
+    "gwcs>=0.22",
     "matplotlib>=3.9",
     "numpy>=2.0",
     "pillow>=10.4",
+    "reproject>=0.14",
     "requests>=2.32",
     "scipy>=1.14",
     "torch>=2.4",

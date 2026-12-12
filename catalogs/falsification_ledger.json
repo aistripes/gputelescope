@@ -28,5 +28,19 @@
     "test": "Visual inspection at native 0.11\"/px after border masking",
     "verdict": "LIMITED BY RAINBOW SPIKES",
     "detail": "2,000-px-long RGB diffraction-spike halos from G<10 foreground stars dominated 14/16 top detections; requires full star-wing PSF subtraction on linear FITS."
+  },
+  {
+    "id": "FALS-05",
+    "claim": "GPUT-LENS-03 as a near-complete 300-deg gravitational Einstein ring (at 0.11\"/px JPEG)",
+    "test": "Zoomed 2x sharper (4x pixels) to STScI MAST 0.055\"/px linear _coadd.asdf multi-band frames",
+    "result": "Resolved two symmetric blue spiral arms winding directly out of the golden barred core into an outer ring \u2014 almost certainly a compact barred outer-ring star-forming galaxy ((R)SB), NOT a gravitational Einstein ring.",
+    "status": "RECLASSIFIED_AT_0.055_ARCSEC"
+  },
+  {
+    "id": "FALS-06",
+    "claim": "Linear Roman F062 (Nov 2026) vs. archival DES DR10 r-band float32 FITS supernova hunt (84 arcmin^2)",
+    "test": "Exact gwcs reprojection, GPU PSF matching, Gaia flux scaling, and 0.055\"/px visual inspection across 4 Abell 3128 & Fornax A skycells",
+    "result": "0 verified supernovae. Every >10 sigma residual peak resolved visually into Roman's 6-ray diffraction spikes (missing in DES's 4-ray PSF) around bright foreground stars or a saturated 14.3-mag star core.",
+    "status": "NULL_RESULT_SPIKE_LIMITED"
   }
 ]
