@@ -46,6 +46,12 @@
     background: rgba(251, 191, 36, 0.08); border: 1px solid rgba(251, 191, 36, 0.28);
     border-radius: 10px; padding: 13px 16px; font-size: 0.9rem; color: #fde68a; max-width: 880px; margin-bottom: 26px;
   }
+  .layman {
+    background: rgba(56, 189, 248, 0.07); border-left: 3px solid var(--cyan);
+    border-radius: 0 10px 10px 0; padding: 13px 16px; font-size: 0.92rem; color: #dbeafe;
+    max-width: 920px; margin: 0 0 22px;
+  }
+  .layman strong { color: #f8fafc; }
 
   .kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 14px; }
   .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
@@ -149,6 +155,9 @@
     <div class="disclaimer">
       <strong>Honest hobbyist note:</strong> Everything here runs on NASA/STScI's public 8-bit stretched press JPEGs, not raw calibrated telescope science frames (MAST FITS). Our top findings are concrete, sky-locked <em>candidates</em> ready to check on raw data — and the Falsification Lab below shows every illusion we caught along the way!
     </div>
+    <div class="layman">
+      <strong>In plain English — what does all this mean?</strong> NASA's new Roman Space Telescope shoots photos as sharp as Hubble, except <strong>100× wider</strong> (up to 3.2 billion pixels in a single image!). Because no human can visually inspect billions of pixels, we built small GPU filters ("GPU lenses") to spotlight weird objects — like galaxies bending light like glass lenses, hidden galaxies peeking through 10 million foreground stars, and solar-system-sized baby star cocoons — and then checked every single find against NASA's master sky database (<code>NED</code>) and full-resolution zooms to separate real gems from optical illusions.
+    </div>
     <div class="kpi-row">
       <div class="kpi"><div class="kpi-val">4.8 GP</div><div class="kpi-lbl">Native 0.11″/px pixels scanned across 4 Roman mosaics</div></div>
       <div class="kpi"><div class="kpi-val">0.31″</div><div class="kpi-lbl">Star-map sky accuracy locked via ESA Gaia DR3</div></div>
@@ -199,6 +208,9 @@
       <span class="kicker">Discovery #1 · Full Native 0.11″/px Resolution</span>
       <h2>Razor-Thin Gravitational Lens Candidates &amp; PyTorch Ray-Tracing</h2>
       <p>When a heavy amber galaxy sits dead-center in front of a far more distant blue galaxy, its gravity warps spacetime like the base of a wineglass — stretching the distant galaxy into a delicate blue curved arc. Below: our PyTorch ray-tracing simulator calibrated on <strong>NASA's official Abell 3128 lens (Row 1)</strong> and run natively at <code>0.11″/px</code> on our cleanest new finds.</p>
+    </div>
+    <div class="layman">
+      <strong>What does this actually mean?</strong> Gravity acts as a <strong>natural cosmic zoom lens</strong> — <code>Mag μ = 4.7×</code> means the distant blue galaxy appears nearly 5× brighter and larger than it would on its own! <code>Fit R²</code> is simply how closely our PyTorch gravity simulator matched Roman's real pixels from a single tiny background dot (higher = cleaner match), and a blank white Residual column means the simulation nailed the arc. "Zero NED Entry" means NASA's master sky catalog doesn't list an object at that spot yet.
     </div>
 
     <div class="card" style="margin-bottom: 20px;">
@@ -268,6 +280,9 @@
       <h2>Hidden Galaxies Behind the Large Magellanic Cloud — &amp; a Catalog Error Caught!</h2>
       <p>The Large Magellanic Cloud's dense central bar hides distant galaxies behind a blinding curtain of stars. Our GPU morphological star-stripper automatically pulled out <strong>10 crisp background galaxies</strong> (6 previously unclassified in NED!) — and zooming in <code>18.9×</code> proved that one cataloged "galaxy" is actually an LMC star cluster inside a pink hydrogen nebula.</p>
     </div>
+    <div class="layman">
+      <strong>What does this actually mean?</strong> Looking through our neighboring galaxy (the LMC, ~160,000 light-years away) is like trying to spot distant car headlights through a blizzard. Older blurry surveys couldn't see what was behind the star snowstorm — and even accidentally filed one glowing local star nursery in a major galaxy catalog (<code>GLADE2</code>). Erasing pinpoint stars on a GPU makes hidden galaxies hundreds of millions of light-years behind the LMC pop right out, and Roman's sharper view immediately revealed individual blue baby stars inside that mislabeled pink gas cloud!
+    </div>
 
     <div class="card" style="margin-bottom: 20px;">
       <img class="zoomable" data-asset="through_lmc_galaxies_verified.jpg" alt="6 Visually Verified Background Galaxies Pulled Out From Behind 10 Million LMC Stars"/>
@@ -302,6 +317,9 @@
       <h2>Baby Solar Systems &amp; Supersonic Jets Inside 3.2-Gigapixel Orion</h2>
       <p>Every single pixel in Roman's native Orion mosaic spans roughly the distance from the Sun to Pluto. Our GPU vector-alignment filter hunted for tiny cometary cocoons whose tails point radially away from Orion's central Trapezium stars (yellow arrow), alongside a shocked-hydrogen (F213 red) protostellar jet hunter.</p>
     </div>
+    <div class="layman">
+      <strong>What does this actually mean?</strong> Orion is a nearby stellar nursery (~1,340 light-years away), so <strong>one pixel here equals roughly the width of our entire solar system</strong>. Giant young stars at the center blast harsh ultraviolet light across the nebula, blowing the dusty cocoons around smaller newborn stars into teardrop "wind socks" (called <em>proplyds</em>) pointing away from the center — while supersonic gas jets fired by baby stars slam into dark dust and make it glow bright red and blue.
+    </div>
     <div class="grid-2">
       <div class="card">
         <img class="zoomable" data-asset="orion_native_proplyds.jpg" alt="Orion Nebula Native 45 AU/px Vector-Aligned Proplyds & Edge-On Protoplanetary Disk"/>
@@ -326,6 +344,9 @@
       <span class="kicker">The Falsification Lab · Keeping Ourselves Honest</span>
       <h2>Two Cool-Looking Illusions We Debunked Before Posting</h2>
       <p>In AI-assisted science, your best discoveries are often the mistakes you catch yourself. Here are the two biggest illusions our own sanity checks killed.</p>
+    </div>
+    <div class="layman">
+      <strong>What does this actually mean?</strong> AI vision models and curve-fitters are eager to please — give them a shrunk-down thumbnail or a JPEG with a slight reddish tint in its "black" background, and they'll happily hallucinate dramatic discoveries. Testing your own favorite finds (zooming 16× into native pixels and measuring empty sky) is what keeps hobbyist exploration grounded in reality.
     </div>
     <div class="grid-2">
       <div class="card accent-rose">

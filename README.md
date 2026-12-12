@@ -8,6 +8,11 @@ This repository is a hobbyist-built **"GPU telescope"** experiment: what happens
 
 > **Honest disclaimer up front:** We are hobbyists looking at public NASA/STScI stretched press mosaics (8-bit JPEGs), *not* raw calibrated telescope science files (`MAST FITS`). Everything interesting we found is a **candidate** until checked on raw linear FITS and spectra — and half the fun of this project was catching our own illusions when we zoomed in 16×!
 
+### 💡 In Plain English: What Is This Project Actually Doing?
+- **Why these photos are wild:** Imagine a camera as sharp as the Hubble Space Telescope, except every snapshot captures **100× more sky** — like switching from looking through a drinking straw to looking through a panoramic windshield. A single image can pack **3.2 billion pixels**, way too big for a human to pan around by hand.
+- **What a "GPU lens" is:** Instead of squinting at billions of pixels ourselves, we write small GPU programs in PyTorch that act like smart digital filters — stripping away foreground stars, unwrapping galaxies into polar coordinates, or running tiny physics simulations — to surface the weirdest 0.01% of spots worth zooming into with our own eyes.
+- **What "uncatalogued / zero NED entry" means:** NASA keeps a giant master phonebook of known space objects called **NED**. When we find a strange object with "no NED entry" or no listed distance (`z = --`), it means no earlier catalog recorded it there yet. That does *not* guarantee an official discovery (press JPEGs aren't raw scientific frames, and telescope teams are still analyzing the data!), *but* it means we've pinned down an exact sky address worth checking once raw data opens up.
+
 👉 **[Open the Interactive Visual Presentation (`docs/index.html`)](docs/index.html)** *(GitHub Pages ready — click any image to zoom, browse the coordinate catalogs, and inspect every experiment).*
 
 ---
@@ -29,6 +34,8 @@ Instead of just feeding downsampled thumbnails to an AI and hoping for the best,
 ### 1. Native `0.11″/px` Gravitational Lens Candidates (Calibrated Against NASA's Own Lens)
 When massive amber elliptical galaxies sit right in front of much more distant blue star-forming galaxies, gravity acts like the bottom of a wineglass — stretching the distant galaxy into a delicate, razor-thin curved blue arc (**"Einstein arc"**).
 
+> **What does this actually mean?** Einstein predicted that heavy objects bend empty space itself. When two galaxies line up almost perfectly along our line of sight, the closer heavy galaxy acts as a **natural zoom lens** (`Mag μ = 4×–7×` means the distant background galaxy appears 4 to 7 times brighter and larger!). In the chart below, **`R²`** is simply how closely our PyTorch gravity simulator reproduced Roman's real pixels from a single tiny background dot (higher = cleaner match), and **Residual** is what's left over after subtracting our simulation (blank white = spot-on!).
+
 We calibrated our GPU ray-tracer on **NASA's official Abell 3128 lens highlight** (`WISEA J033000.32-521832.1`, top row below) and then ran it at **full native `0.11″/px` resolution** on the cleanest thin-arc candidates our polar hunter surfaced across **Abell 3128 (`31,000 × 21,000`)** and **Fornax A (`30,237 × 19,976`)**:
 
 ![Native 0.11"/px Differentiable SIE Gravitational Lens Mass Models](assets/native_sie_mass_models.jpg)
@@ -47,6 +54,8 @@ Full table with estimated lensing masses & velocity dispersions: [`catalogs/nati
 ### 2. Galaxies Shining *Through* 10 Million Stars — Plus a Catalog Misclassification Caught Red-Handed!
 Looking through the dense central bar of the Large Magellanic Cloud (our neighboring dwarf galaxy, ~160,000 light-years away) is like trying to spot distant streetlights through a snowstorm. Roman's near-infrared camera slices straight through the dust.
 
+> **What does this actually mean?** Because the LMC is packed with millions of stars, older blurry sky surveys couldn't tell what lay behind it — and sometimes even confused a compact glowing star nursery *inside* the LMC for a distant galaxy millions of light-years away. By erasing pinpoint stars on a GPU, we can peek straight through the "snowstorm" to spot hidden background galaxies (and fix an old catalog mistake!).
+
 Running our GPU star-stripper across the **`26,103 × 15,586` (`0.220″/px`)** LMC mosaic pulled out **10 crisp background galaxies** shining straight through the LMC bar — including **6 previously unclassified galaxies** (5 of which aren't even labeled as galaxies in NASA's NED database yet!):
 
 ![Through-LMC Background Galaxies Pulled Out via GPU Star-PSF Stripping](assets/through_lmc_galaxies_verified.jpg)
@@ -63,6 +72,8 @@ Even cooler, zooming in `18.9×` on four bright sources behind the LMC bar **cau
 
 ### 3. Hunting Baby Solar Systems & Supersonic Jets in `3.2-Gigapixel` Orion (`45 AU` per Pixel!)
 At Orion's distance (~1,340 light-years), a single native pixel in Roman's `55,320 × 57,844` Orion mosaic spans only **~45 AU** — roughly the size of Pluto's orbit!
+
+> **What does this actually mean?** `1 AU` is the distance from Earth to the Sun, so **every tiny pixel in this photo is roughly as wide as our entire solar system**. Inside Orion, giant hot stars blast out fierce ultraviolet radiation that erodes nearby newborn planetary systems into little glowing teardrop shapes ("proplyds") whose tails point straight away from the central stars like wind socks. Meanwhile, newborn stars also fire supersonic streams of gas ("Herbig-Haro jets") that smash into surrounding dust and make it glow bright crimson and blue.
 
 Because blistering ultraviolet radiation from the central Trapezium stars (`θ¹ Ori C`) blows away the gas around nearby newborn stars, **protoplanetary disks ("proplyds")** form tiny cometary teardrops whose tails always point **radially away** from the Trapezium. We wrote a vector-alignment GPU filter to hunt for tiny teardrops pointing straight back at the Trapezium (yellow arrow in each corner), plus a shocked-hydrogen (`F213` red) filter for supersonic protostellar jets:
 
@@ -86,6 +97,8 @@ Our blind `DINOv2-Large` anomaly hunter flagged a vivid violet bubble erupting o
 ## 🧪 The Falsification Lab (Where Our Own Checks Humbled Our AI!)
 
 Honestly, **this might be the most valuable part of the repo** for anyone using AI/ML on astronomy images. Every time we got excited about a shiny result, we tried to break it — and **caught two huge illusions before making any false claims**:
+
+> **What does this actually mean?** Modern AI vision models are *very* good at finding cool patterns — including patterns that aren't actually real! A compressed JPEG's slightly reddish "black" background (a *sky pedestal*) or a `4×`-shrunk thumbnail can trick both neural networks and physics fitters into seeing dramatic discoveries that vanish the second you zoom all the way in or subtract the background tint. Good hobbyist science means testing your favorite finds until they break — and keeping only what survives.
 
 ### Illusion #1: How `4×` Downsampling Fooled `DINOv2`, PyTorch Ray-Tracing, *and* `Gemma-4-26B` (0/10 Real Lenses!)
 Our first lens search ran on NASA's `4×`-downsampled mosaics (`0.435″/px`) and returned 10 jaw-dropping "gravitational lens" candidates that got `R² = 51–84%` in our SIE ray-tracer and high scores from `Gemma-4-26B`.
