@@ -1,0 +1,123 @@
+[
+  {
+    "id": "LMC-BG-01",
+    "ra_deg": 80.11118,
+    "dec_deg": -69.85707,
+    "icrs_hmsdms": "05h20m26.68s -69d51m25.45s",
+    "ned_id": "ESO 056- G?104",
+    "ned_z": "0.01908",
+    "ned_type": "G",
+    "status": "Verified Bound Pair (1/2)",
+    "morphology": "Resolved barred spiral (~260 Mly behind LMC); retires historic ? uncertainty."
+  },
+  {
+    "id": "LMC-BG-02",
+    "ra_deg": 79.99283,
+    "dec_deg": -69.8271,
+    "icrs_hmsdms": "05h19m58.28s -69d49m37.56s",
+    "ned_id": "LEDA 3696977 / WISEA J051958.27-694937.5",
+    "ned_z": "0.019006",
+    "ned_type": "G",
+    "status": "Verified Bound Pair (2/2)",
+    "morphology": "Warm elliptical companion (dv=22 km/s, ~73 kpc projected from ESO 056-G?104)."
+  },
+  {
+    "id": "LMC-BG-03",
+    "ra_deg": 79.97449,
+    "dec_deg": -69.19954,
+    "icrs_hmsdms": "05h19m53.88s -69d11m58.34s",
+    "ned_id": "2MASX 05195387-6911583",
+    "ned_z": "",
+    "ned_type": "",
+    "status": "Newly Resolved (z=--, class=0)",
+    "morphology": "Crisp golden inclined/edge-on spiral galaxy behind LMC near N119 superbubble."
+  },
+  {
+    "id": "LMC-BG-04",
+    "ra_deg": 81.0138,
+    "dec_deg": -69.0359,
+    "icrs_hmsdms": "05h24m03.31s -69d02m09.24s",
+    "ned_id": "2MASS J05240362-6902114",
+    "ned_z": "",
+    "ned_type": "",
+    "status": "Star-Stripped Discovery (z=--, untyped)",
+    "morphology": "Tilted golden spiral/S0 galaxy pulled out from behind LMC stars."
+  },
+  {
+    "id": "LMC-BG-05",
+    "ra_deg": 80.4458,
+    "dec_deg": -70.0692,
+    "icrs_hmsdms": "05h21m46.99s -70d04m09.12s",
+    "ned_id": "WISEA J052147.23-700408.8",
+    "ned_z": "",
+    "ned_type": "",
+    "status": "Star-Stripped Discovery (z=--, untyped)",
+    "morphology": "Large razor-sharp golden edge-on disk galaxy with central bulge."
+  },
+  {
+    "id": "LMC-BG-06",
+    "ra_deg": 80.908,
+    "dec_deg": -68.7481,
+    "icrs_hmsdms": "05h23m37.92s -68d44m53.16s",
+    "ned_id": "WISEA J052338.16-684454.3",
+    "ned_z": "0.03387",
+    "ned_type": "G",
+    "status": "Star-Stripped Positive Control",
+    "morphology": "Luminous round elliptical galaxy confirmed ~470 Mly behind LMC."
+  },
+  {
+    "id": "LMC-BG-07",
+    "ra_deg": 80.9986,
+    "dec_deg": -68.8886,
+    "icrs_hmsdms": "05h23m59.66s -68d53m18.96s",
+    "ned_id": "WISEA J052400.06-685319.9",
+    "ned_z": "",
+    "ned_type": "",
+    "status": "Star-Stripped Discovery (z=--, untyped)",
+    "morphology": "Tilted golden spiral galaxy with hint of central dust lane."
+  },
+  {
+    "id": "LMC-BG-08",
+    "ra_deg": 81.102,
+    "dec_deg": -70.1407,
+    "icrs_hmsdms": "05h24m24.48s -70d08m26.52s",
+    "ned_id": "2MASS J05242438-7008266",
+    "ned_z": "",
+    "ned_type": "G",
+    "status": "Star-Stripped Discovery (z=--, class=0)",
+    "morphology": "Luminous golden barred/tilted spiral galaxy behind southern LMC bar."
+  },
+  {
+    "id": "LMC-BG-09",
+    "ra_deg": 80.3588,
+    "dec_deg": -70.1738,
+    "icrs_hmsdms": "05h21m26.11s -70d10m25.68s",
+    "ned_id": "WISEA J052126.26-701025.4",
+    "ned_z": "",
+    "ned_type": "",
+    "status": "Star-Stripped Discovery (z=--, untyped)",
+    "morphology": "Crisp golden S0/spiral galaxy behind LMC."
+  },
+  {
+    "id": "LMC-BG-10",
+    "ra_deg": 80.1531,
+    "dec_deg": -70.0336,
+    "icrs_hmsdms": "05h20m36.74s -70d02m00.96s",
+    "ned_id": "SSTSL2 J052035.90-700156.5",
+    "ned_z": "",
+    "ned_type": "",
+    "status": "Star-Stripped Discovery (z=--, untyped)",
+    "morphology": "Extended golden spiral galaxy shining through dense LMC star field."
+  },
+  {
+    "id": "LMC-ERR-01",
+    "ra_deg": 79.8297,
+    "dec_deg": -69.78868,
+    "icrs_hmsdms": "05h19m19.13s -69d47m19.25s",
+    "ned_id": "SUMSS J051918-694717 / IRAS 05197-6950",
+    "ned_z": "",
+    "ned_type": "G (GLADE2)",
+    "status": "GLADE2 Misclassification Caught!",
+    "morphology": "At 0.22\"/px resolves into a young blue LMC OB star cluster inside a glowing violet H-alpha bubble \u2014 NOT a background galaxy!"
+  }
+]

@@ -1,0 +1,21 @@
+# Raw downloaded NASA/STScI gigapixel mosaics (re-downloaded on demand from public NASA CDN)
+data/
+images/
+*.tif
+*.tiff
+*.fits
+*.fits.gz
+
+# Python / uv / notebooks
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & local state
+.env
+.secrets/
+*.key
+*.pem
+.DS_Store

@@ -1,0 +1,12 @@
+id,ra_deg,dec_deg,icrs_hmsdms,ned_id,ned_z,ned_type,status,morphology
+LMC-BG-01,80.11118,-69.85707,05h20m26.68s -69d51m25.45s,ESO 056- G?104,0.01908,G,Verified Bound Pair (1/2),Resolved barred spiral (~260 Mly behind LMC); retires historic ? uncertainty.
+LMC-BG-02,79.99283,-69.8271,05h19m58.28s -69d49m37.56s,LEDA 3696977 / WISEA J051958.27-694937.5,0.019006,G,Verified Bound Pair (2/2),"Warm elliptical companion (dv=22 km/s, ~73 kpc projected from ESO 056-G?104)."
+LMC-BG-03,79.97449,-69.19954,05h19m53.88s -69d11m58.34s,2MASX 05195387-6911583,,,"Newly Resolved (z=--, class=0)",Crisp golden inclined/edge-on spiral galaxy behind LMC near N119 superbubble.
+LMC-BG-04,81.0138,-69.0359,05h24m03.31s -69d02m09.24s,2MASS J05240362-6902114,,,"Star-Stripped Discovery (z=--, untyped)",Tilted golden spiral/S0 galaxy pulled out from behind LMC stars.
+LMC-BG-05,80.4458,-70.0692,05h21m46.99s -70d04m09.12s,WISEA J052147.23-700408.8,,,"Star-Stripped Discovery (z=--, untyped)",Large razor-sharp golden edge-on disk galaxy with central bulge.
+LMC-BG-06,80.908,-68.7481,05h23m37.92s -68d44m53.16s,WISEA J052338.16-684454.3,0.03387,G,Star-Stripped Positive Control,Luminous round elliptical galaxy confirmed ~470 Mly behind LMC.
+LMC-BG-07,80.9986,-68.8886,05h23m59.66s -68d53m18.96s,WISEA J052400.06-685319.9,,,"Star-Stripped Discovery (z=--, untyped)",Tilted golden spiral galaxy with hint of central dust lane.
+LMC-BG-08,81.102,-70.1407,05h24m24.48s -70d08m26.52s,2MASS J05242438-7008266,,G,"Star-Stripped Discovery (z=--, class=0)",Luminous golden barred/tilted spiral galaxy behind southern LMC bar.
+LMC-BG-09,80.3588,-70.1738,05h21m26.11s -70d10m25.68s,WISEA J052126.26-701025.4,,,"Star-Stripped Discovery (z=--, untyped)",Crisp golden S0/spiral galaxy behind LMC.
+LMC-BG-10,80.1531,-70.0336,05h20m36.74s -70d02m00.96s,SSTSL2 J052035.90-700156.5,,,"Star-Stripped Discovery (z=--, untyped)",Extended golden spiral galaxy shining through dense LMC star field.
+LMC-ERR-01,79.8297,-69.78868,05h19m19.13s -69d47m19.25s,SUMSS J051918-694717 / IRAS 05197-6950,,G (GLADE2),GLADE2 Misclassification Caught!,"At 0.22""/px resolves into a young blue LMC OB star cluster inside a glowing violet H-alpha bubble — NOT a background galaxy!"

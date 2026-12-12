@@ -1,0 +1,106 @@
+{
+  "fornax-a": {
+    "slug": "fornax-a",
+    "image_size": [
+      7559,
+      4994
+    ],
+    "tan_ra0": 50.67375,
+    "tan_dec0": -37.208333333333336,
+    "coef_xi": [
+      -30.18190636203912,
+      30.724107770335557,
+      0.10673455421291678
+    ],
+    "coef_eta": [
+      -46.50856370731273,
+      -19.93531902556958,
+      30.876309636430655
+    ],
+    "n_gaia_matched": 54,
+    "rms_arcsec": 0.874,
+    "median_err_arcsec": 0.451,
+    "pixel_scale_arcsec": 0.4401,
+    "north_pa_deg": 302.98,
+    "solved_center_ra": 50.681661,
+    "solved_center_dec": -37.247427
+  },
+  "lmc-core": {
+    "slug": "lmc-core",
+    "image_size": [
+      6000,
+      3583
+    ],
+    "tan_ra0": 81.671625,
+    "tan_dec0": -69.18587500000001,
+    "coef_xi": [
+      -15.171912938453133,
+      -56.43244287611003,
+      7.7618111877698155
+    ],
+    "coef_eta": [
+      94.5439857638324,
+      -9.05349655822696,
+      -62.28307410417004
+    ],
+    "n_gaia_matched": 39,
+    "rms_arcsec": 2.0,
+    "median_err_arcsec": 0.652,
+    "pixel_scale_arcsec": 0.9575,
+    "north_pa_deg": 80.89,
+    "solved_center_ra": 80.336706,
+    "solved_center_dec": -69.506402
+  },
+  "abell-3128": {
+    "slug": "abell-3128",
+    "image_size": [
+      7750,
+      5250
+    ],
+    "tan_ra0": 52.5,
+    "tan_dec0": -52.596111111111114,
+    "coef_xi": [
+      -14.20594581134586,
+      36.832736347190185,
+      -5.851586732029897
+    ],
+    "coef_eta": [
+      -54.37187025455106,
+      -9.62083329676469,
+      32.2457005119896
+    ],
+    "n_gaia_matched": 72,
+    "rms_arcsec": 1.864,
+    "median_err_arcsec": 0.307,
+    "pixel_scale_arcsec": 0.4351,
+    "north_pa_deg": 284.64,
+    "solved_center_ra": 52.649847,
+    "solved_center_dec": -52.591861
+  },
+  "galactic-center": {
+    "slug": "galactic-center",
+    "image_size": [
+      3617,
+      4000
+    ],
+    "tan_ra0": 266.41683333333333,
+    "tan_dec0": -29.007805555555557,
+    "coef_xi": [
+      91.48518641621287,
+      -169.63133726086787,
+      69.65077256623734
+    ],
+    "coef_eta": [
+      153.45034108637077,
+      101.20181330219056,
+      -123.73965814813997
+    ],
+    "n_gaia_matched": 46,
+    "rms_arcsec": 2.443,
+    "median_err_arcsec": 1.777,
+    "pixel_scale_arcsec": 2.9635,
+    "north_pa_deg": 120.82,
+    "solved_center_ra": 266.999206,
+    "solved_center_dec": -28.946778
+  }
+}

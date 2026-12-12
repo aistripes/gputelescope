@@ -1,0 +1,32 @@
+[
+  {
+    "claim": "Fornax A 40.5 kpc U-shaped near-IR color inversion",
+    "test": "Far-field sky pedestal subtraction (r > 95 kpc, 181,200 px) + sigma-clipped galaxy masking",
+    "verdict": "FALSIFIED (Artifact)",
+    "detail": "Empty JPEG sky had an intrinsic +0.071 red pedestal. After subtracting it, the U-turn vanished (+0.003 E / +0.012 W), revealing a real monotonic two-slope negative halo gradient out to ~62 kpc (SNR=3)."
+  },
+  {
+    "claim": "10 Strong Gravitational Lens candidates from 0.435\"/px mosaics (Abell L1-L6, NEW #10/#20, Fornax #5)",
+    "test": "Zoomed 16x (4x linear) to native 0.11\"/px 31,000x21,000 STScI masters",
+    "verdict": "FALSIFIED (0/10 real lenses)",
+    "detail": "Downsampling blurred overlapping spiral+edge-on galaxy pairs and tightly wound spiral arms into convincing fake 2-4\" Einstein arcs that fooled DINOv2, SIE ray-tracing (R2=51-84%), and Gemma-4 alike. Real Roman arcs are only 0.2-0.5\" (2-5 native px) thick."
+  },
+  {
+    "claim": "LMC PDR boundary broadening (3.40 pc vs Orion 0.55 pc)",
+    "test": "Pixel-scale resolution floor check",
+    "verdict": "DOWNGRADED (Resolution Floor)",
+    "detail": "LMC PDR width sat at 5.0 working pixels vs 92.3 px in Orion, making it an instrumental upper bound rather than clean low-metallicity UV physics."
+  },
+  {
+    "claim": "Roman Dec-2026 vs DES DR10 8-bit JPEG live supernova search",
+    "test": "Aligned 38 DECam DR10 tiles (F062 vs r-band) across Abell 3128 & Fornax A",
+    "verdict": "NULL / METHOD LIMIT",
+    "detail": "Zero clean transients above 5.5 sigma \u2014 nonlinear 8-bit press stretches carry too much color/stretch mismatch for faint m=21-24 supernovae; linear float32 FITS are required."
+  },
+  {
+    "claim": "Fornax A ultra-diffuse ghost galaxy wavelet lift",
+    "test": "Visual inspection at native 0.11\"/px after border masking",
+    "verdict": "LIMITED BY RAINBOW SPIKES",
+    "detail": "2,000-px-long RGB diffraction-spike halos from G<10 foreground stars dominated 14/16 top detections; requires full star-wing PSF subtraction on linear FITS."
+  }
+]
